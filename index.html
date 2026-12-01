@@ -16,6 +16,7 @@
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+Arabic:wght@400;500;700&family=Reem+Kufi:wght@500;700&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="css/site.css">
+<script type="importmap">{"imports":{"three":"./js/three.module.min.js"}}</script>
 <link rel="modulepreload" href="js/three.module.min.js">
 </head>
 <body>
@@ -27,6 +28,7 @@
   <a class="logo" href="/"><img src="img/icon.png" alt="" width="36" height="36">غفوة</a>
   <nav>
     <a href="#features">المزايا</a>
+    <a href="#stories">القصص</a>
     <a href="#try">جرّب الحين</a>
     <a href="#en" lang="en">EN</a>
   </nav>
@@ -36,6 +38,7 @@
 <main>
   <!-- HERO -->
   <section class="hero">
+   <div class="hero-copy">
     <p class="eyebrow reveal">تطبيق للنوم والاسترخاء · قريباً على Google Play</p>
     <h1 class="mega" aria-label="غفوة">
       <span class="mega-word">غفوة</span>
@@ -46,6 +49,7 @@
       <a class="btn" href="#join">كن من أول المجرّبين</a>
       <a class="btn ghost" href="#try"><span class="dot"></span> اسمع عيّنة</a>
     </div>
+   </div>
     <a class="scroll-cue" href="#intro" aria-label="انزل"><span></span>انزل بهدوء</a>
   </section>
 
@@ -112,6 +116,44 @@
     </div>
   </section>
 
+
+  <!-- STORY SHELF -->
+  <section class="shelf" id="stories">
+    <header class="shelf-head">
+      <div>
+        <span class="eyebrow">قصص الليلة</span>
+        <h2 class="big">أماكن تعرفها،<br>بصوت يهدّيك.</h2>
+      </div>
+      <div class="shelf-nav">
+        <button type="button" class="arrow" data-dir="prev" aria-label="القصة السابقة">→</button>
+        <button type="button" class="arrow" data-dir="next" aria-label="القصة التالية">←</button>
+      </div>
+    </header>
+    <div class="shelf-track" tabindex="0" aria-label="قصص غفوة">
+      <article class="cover c1">
+        <svg viewBox="0 0 300 400" aria-hidden="true" preserveAspectRatio="xMidYMax slice"><circle cx="210" cy="90" r="34" fill="#F3D98B"/><circle cx="226" cy="80" r="30" fill="#2a1a63"/><g fill="#fff" opacity=".8"><circle cx="40" cy="60" r="1.6"/><circle cx="90" cy="120" r="1.2"/><circle cx="150" cy="40" r="1.4"/><circle cx="260" cy="170" r="1.2"/><circle cx="70" cy="190" r="1"/></g><path d="M0 300 Q80 240 160 290 T300 270 V400 H0Z" fill="#3b2785"/><path d="M0 340 Q100 290 200 330 T300 320 V400 H0Z" fill="#24185a"/><path d="M120 318 l18 -26 l18 26z" fill="#140B2E"/><circle cx="160" cy="322" r="5" fill="#F3D98B"/><circle cx="160" cy="322" r="14" fill="#F3D98B" opacity=".18"/></svg>
+        <div class="meta"><span>ليالي البر</span><h3>ليلة في برّ الصمّان</h3></div>
+      </article>
+      <article class="cover c2">
+        <svg viewBox="0 0 300 400" aria-hidden="true" preserveAspectRatio="xMidYMax slice"><circle cx="90" cy="110" r="40" fill="#F3D98B" opacity=".95"/><rect x="0" y="230" width="300" height="170" fill="#1d1450"/><g stroke="#F3D98B" stroke-width="3" opacity=".5"><line x1="70" y1="250" x2="110" y2="250"/><line x1="60" y1="270" x2="120" y2="270"/><line x1="76" y1="292" x2="104" y2="292"/></g><path d="M0 300 q25 -12 50 0 t50 0 t50 0 t50 0 t50 0 t50 0 V400 H0Z" fill="#2c1f6e"/><path d="M0 340 q25 -12 50 0 t50 0 t50 0 t50 0 t50 0 t50 0 V400 H0Z" fill="#140B2E"/><path d="M190 238 h60 l-10 14 h-40z" fill="#140B2E"/><line x1="220" y1="238" x2="220" y2="200" stroke="#140B2E" stroke-width="3"/><path d="M222 202 l22 28 h-22z" fill="#140B2E"/></svg>
+        <div class="meta"><span>البحر القديم</span><h3>شاطئ الليل في الخليج</h3></div>
+      </article>
+      <article class="cover c3">
+        <svg viewBox="0 0 300 400" aria-hidden="true" preserveAspectRatio="xMidYMax slice"><path d="M0 260 L70 150 L130 230 L200 120 L300 250 V400 H0Z" fill="#3a2a7a"/><path d="M0 300 L60 230 L120 290 L190 210 L300 300 V400 H0Z" fill="#25195c"/><g fill="#d8cff7"><ellipse cx="90" cy="250" rx="110" ry="16" opacity=".16"/><ellipse cx="220" cy="290" rx="120" ry="18" opacity=".14"/><ellipse cx="140" cy="330" rx="150" ry="20" opacity=".18"/></g><g fill="#140B2E"><path d="M60 360 l12 -40 l12 40z"/><path d="M84 360 l10 -30 l10 30z"/><path d="M230 362 l12 -44 l12 44z"/></g><circle cx="240" cy="70" r="3" fill="#F3D98B"/></svg>
+        <div class="meta"><span>القرى والجبال</span><h3>ضباب السودة</h3></div>
+      </article>
+      <article class="cover c4">
+        <svg viewBox="0 0 300 400" aria-hidden="true" preserveAspectRatio="xMidYMax slice"><g fill="#fff" opacity=".7"><circle cx="50" cy="70" r="1.4"/><circle cx="120" cy="40" r="1.2"/><circle cx="240" cy="90" r="1.6"/><circle cx="200" cy="150" r="1"/></g><path d="M200 70 a26 26 0 1 0 22 40 a20 20 0 1 1 -22 -40z" fill="#F3D98B"/><path d="M0 300 Q150 260 300 300 V400 H0Z" fill="#24185a"/><rect x="0" y="282" width="300" height="3" fill="#6B4FBB"/><g fill="#140B2E"><rect x="20" y="248" width="80" height="32" rx="6"/><rect x="106" y="248" width="80" height="32" rx="6"/><rect x="192" y="244" width="96" height="36" rx="10"/></g><g fill="#F3D98B"><rect x="30" y="256" width="12" height="10" rx="2"/><rect x="50" y="256" width="12" height="10" rx="2"/><rect x="70" y="256" width="12" height="10" rx="2"/><rect x="116" y="256" width="12" height="10" rx="2"/><rect x="136" y="256" width="12" height="10" rx="2"/><rect x="156" y="256" width="12" height="10" rx="2"/><rect x="204" y="254" width="14" height="10" rx="2"/></g></svg>
+        <div class="meta"><span>رحلات هادئة</span><h3>قطار الشمال الليلي</h3></div>
+      </article>
+      <article class="cover c5">
+        <svg viewBox="0 0 300 400" aria-hidden="true" preserveAspectRatio="xMidYMax slice"><g stroke="#cfc4f5" stroke-width="1.6" opacity=".35"><line x1="30" y1="20" x2="20" y2="60"/><line x1="90" y1="50" x2="80" y2="90"/><line x1="160" y1="10" x2="150" y2="50"/><line x1="230" y1="60" x2="220" y2="100"/><line x1="280" y1="20" x2="270" y2="60"/><line x1="60" y1="130" x2="50" y2="170"/><line x1="200" y1="140" x2="190" y2="180"/><line x1="130" y1="110" x2="120" y2="150"/></g><path d="M60 330 V220 l40 -24 h100 l40 24 V330Z" fill="#3a2569"/><g fill="#2a1b55"><rect x="60" y="214" width="180" height="8"/></g><rect x="134" y="262" width="32" height="68" rx="16" fill="#140B2E"/><rect x="84" y="244" width="30" height="30" rx="4" fill="#F3D98B"/><rect x="186" y="244" width="30" height="30" rx="4" fill="#F3D98B" opacity=".7"/><rect x="0" y="330" width="300" height="70" fill="#1b1247"/><g fill="#F3D98B" opacity=".25"><ellipse cx="99" cy="350" rx="26" ry="4"/><ellipse cx="201" cy="350" rx="26" ry="4"/></g></svg>
+        <div class="meta"><span>القرى والجبال</span><h3>بيت الطين في ليلة مطر</h3></div>
+      </article>
+    </div>
+    <p class="shelf-note">كل القصص مسجّلة بصوت راوي، بالعربي والإنجليزي، وتطفي لحالها لين تنام.</p>
+  </section>
+
   <!-- INTERACTIVE -->
   <section class="play" id="try">
     <header class="sec-head">
@@ -170,7 +212,7 @@
 </main>
 
 <footer>
-  <div>© 2026 غفوة · <a href="/privacy">سياسة الخصوصية</a> · <a href="mailto:madarkits@gmail.com">تواصل معنا</a></div>
+  <div>© 2026 غفوة · <a href="/privacy">الخصوصية</a> · <a href="/terms">الشروط</a> · <a href="/support">الدعم</a> · <a href="/delete-data">حذف البيانات</a> · <a href="mailto:madarkits@gmail.com">تواصل معنا</a></div>
   <div class="note">غفوة تطبيق للعافية والاسترخاء، وليس بديلاً عن الاستشارة الطبية.</div>
 </footer>
 

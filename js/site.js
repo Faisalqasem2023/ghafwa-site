@@ -161,6 +161,31 @@
     })();
   }
 
+  /* ---------- story shelf arrows (RTL aware) ---------- */
+  var track = $(".shelf-track");
+  if (track) {
+    var step = function (dir) {
+      var card = $(".cover", track), w = card ? card.getBoundingClientRect().width + 18 : 300;
+      track.scrollBy({ left: (dir === "next" ? -w : w), behavior: reduce ? "auto" : "smooth" });
+    };
+    $$(".arrow").forEach(function (b) { b.addEventListener("click", function () { step(b.dataset.dir); }); });
+    track.addEventListener("keydown", function (e) {
+      if (e.key === "ArrowLeft") { e.preventDefault(); step("next"); }
+      if (e.key === "ArrowRight") { e.preventDefault(); step("prev"); }
+    });
+  }
+
+  /* ---------- magnetic buttons ---------- */
+  if (!reduce && window.matchMedia("(pointer:fine)").matches) {
+    $$(".btn, .pill").forEach(function (b) {
+      b.addEventListener("pointermove", function (e) {
+        var r = b.getBoundingClientRect();
+        b.style.transform = "translate(" + ((e.clientX - r.left - r.width / 2) * .18) + "px," + ((e.clientY - r.top - r.height / 2) * .25) + "px)";
+      });
+      b.addEventListener("pointerleave", function () { b.style.transform = ""; });
+    });
+  }
+
   /* ---------- 4-7-8 breathing orb ---------- */
   var orb = $(".orb");
   if (orb) {
