@@ -73,16 +73,8 @@
     }, { passive: true });
   }
 
-  /* ---------- tiny generative sound mixer (Web Audio) ---------- */
-  var ctx = null, master = null, analyser = null, voices = {};
-  function noiseBuffer(type) {
-    var len = ctx.sampleRate * 4, buf = ctx.createBuffer(1, len, ctx.sampleRate), d = buf.getChannelData(0), last = 0;
-    for (var i = 0; i < len; i++) {
-      var w = Math.random() * 2 - 1;
-      if (type === "brown") { last = (last + 0.02 * w) / 1.02; d[i] = last * 3.5; } else d[i] = w;
-    }
-    return buf;
-  }
+  /* ---------- sound mixer: real field recordings, looped with Web Audio ---------- */
+  var ctx = null, master = null, analyser = null, voices = {}, buffers = {};
   function ensureCtx() {
     if (ctx) return;
     var AC = window.AudioContext || window.webkitAudioContext; ctx = new AC();
@@ -91,42 +83,29 @@
     master.connect(analyser); analyser.connect(ctx.destination);
     drawWave();
   }
-  function lfo(freq, depth, target, offset) {
-    var o = ctx.createOscillator(), g = ctx.createGain();
-    o.frequency.value = freq; g.gain.value = depth; o.connect(g); g.connect(target);
-    if (offset !== undefined) target.value = offset;
-    o.start(); return o;
+  function load(kind) {
+    if (buffers[kind]) return buffers[kind];
+    buffers[kind] = fetch("audio/" + kind + ".mp3").then(function (r) { return r.arrayBuffer(); })
+      .then(function (ab) { return new Promise(function (ok, bad) { ctx.decodeAudioData(ab, ok, bad); }); });
+    return buffers[kind];
+  }
+  // skip encoder padding (near-silent samples) at both ends so the loop has no gap
+  function edges(buf) {
+    var d = buf.getChannelData(0), n = d.length, s = 0, e = n - 1, lim = Math.min(n, buf.sampleRate);
+    while (s < lim && Math.abs(d[s]) < 1e-4) s++;
+    while (e > n - lim && Math.abs(d[e]) < 1e-4) e--;
+    return [s / buf.sampleRate, (e + 1) / buf.sampleRate];
   }
   function build(kind) {
-    var src = ctx.createBufferSource(); src.loop = true;
-    var out = ctx.createGain(); out.gain.value = 0;
-    var shape = ctx.createGain(); shape.gain.value = 1;
-    var nodes = [];
-    if (kind === "rain") {
-      src.buffer = noiseBuffer("white");
-      var hp = ctx.createBiquadFilter(); hp.type = "highpass"; hp.frequency.value = 900;
-      var lp = ctx.createBiquadFilter(); lp.type = "lowpass"; lp.frequency.value = 7000;
-      src.connect(hp); hp.connect(lp); lp.connect(shape); shape.gain.value = 0.35;
-      nodes.push(lfo(0.13, 0.08, shape.gain, 0.35));
-    } else if (kind === "sea") {
-      src.buffer = noiseBuffer("brown");
-      var lp2 = ctx.createBiquadFilter(); lp2.type = "lowpass"; lp2.frequency.value = 600;
-      src.connect(lp2); lp2.connect(shape);
-      nodes.push(lfo(0.09, 0.55, shape.gain, 0.6));
-      nodes.push(lfo(0.09, 350, lp2.frequency, 650));
-    } else if (kind === "wind") {
-      src.buffer = noiseBuffer("white");
-      var bp = ctx.createBiquadFilter(); bp.type = "bandpass"; bp.Q.value = 6; bp.frequency.value = 500;
-      src.connect(bp); bp.connect(shape); shape.gain.value = 0.9;
-      nodes.push(lfo(0.07, 260, bp.frequency, 520));
-      nodes.push(lfo(0.17, 0.35, shape.gain, 0.8));
-    } else {
-      src.buffer = noiseBuffer("brown");
-      var lp3 = ctx.createBiquadFilter(); lp3.type = "lowpass"; lp3.frequency.value = 900;
-      src.connect(lp3); lp3.connect(shape); shape.gain.value = 0.8;
-    }
-    shape.connect(out); out.connect(master); src.start();
-    return { out: out, src: src, nodes: nodes };
+    var out = ctx.createGain(); out.gain.value = 0; out.connect(master);
+    var v = { out: out };
+    v.ready = load(kind).then(function (buf) {
+      var src = ctx.createBufferSource(), lp = edges(buf);
+      src.buffer = buf; src.loop = true; src.loopStart = lp[0]; src.loopEnd = lp[1];
+      src.connect(out); src.start(0, lp[0] + Math.random() * (lp[1] - lp[0]) * 0.8);
+      v.src = src;
+    });
+    return v;
   }
   $$(".tile").forEach(function (tile) {
     var kind = tile.dataset.sound, btn = $("button", tile), range = $("input", tile);
@@ -136,7 +115,12 @@
       var on = !tile.classList.contains("on");
       tile.classList.toggle("on", on); btn.setAttribute("aria-pressed", on);
       if (!voices[kind]) voices[kind] = build(kind);
-      voices[kind].out.gain.setTargetAtTime(on ? vol() : 0, ctx.currentTime, 0.6);
+      var v = voices[kind];
+      if (on && !v.src) tile.classList.add("loading");
+      v.ready.then(function () {
+        tile.classList.remove("loading");
+        v.out.gain.setTargetAtTime(tile.classList.contains("on") ? vol() : 0, ctx.currentTime, 0.6);
+      }, function () { tile.classList.remove("loading"); });
       document.dispatchEvent(new CustomEvent("ghafwa:sound", { detail: { kind: kind, on: on } }));
     });
     range.addEventListener("input", function () {
