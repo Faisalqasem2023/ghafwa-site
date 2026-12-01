@@ -1,0 +1,238 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex,nofollow">
+<title>لوحة غفوة</title>
+<link rel="icon" href="/favicon.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+Arabic:wght@400;500;700&display=swap" rel="stylesheet">
+<style>
+  :root{--bg:#140B2E;--bg2:#1E1442;--card:#231850;--text:#EDE9F7;--muted:#B9B0D6;--brand:#6B4FBB;--gold:#F3D98B;--line:rgba(255,255,255,.08);--ok:#7FD1A8;--bad:#F08A8A}
+  *{box-sizing:border-box}
+  body{margin:0;background:var(--bg);color:var(--text);font:15px/1.7 "IBM Plex Sans Arabic",system-ui,sans-serif}
+  .wrap{max-width:1100px;margin:0 auto;padding:16px}
+  header{display:flex;align-items:center;justify-content:space-between;gap:12px;padding:8px 0 16px}
+  .logo{display:flex;align-items:center;gap:10px;font-weight:700;font-size:20px}
+  .logo img{width:34px;height:34px;border-radius:9px}
+  button,select{font:inherit;color:var(--text);background:var(--brand);border:0;border-radius:10px;padding:8px 14px;cursor:pointer}
+  button.ghost,select{background:transparent;border:1px solid var(--line)}
+  select option{background:var(--bg2)}
+  .muted{color:var(--muted)}
+  .center{text-align:center;padding:80px 16px}
+  .kpis{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:12px;margin-bottom:16px}
+  .kpi{background:var(--bg2);border:1px solid var(--line);border-radius:16px;padding:14px}
+  .kpi b{display:block;font-size:26px;line-height:1.2}
+  .kpi span{color:var(--muted);font-size:13px}
+  .card{background:var(--bg2);border:1px solid var(--line);border-radius:16px;padding:16px;margin-bottom:16px}
+  .card h2{margin:0 0 10px;font-size:17px}
+  .row{display:flex;gap:10px;align-items:center;flex-wrap:wrap}
+  .grid2{display:grid;grid-template-columns:1fr 1fr;gap:16px}
+  @media (max-width:760px){.grid2{grid-template-columns:1fr}}
+  svg{display:block;width:100%;height:auto}
+  .bars .r{display:grid;grid-template-columns:minmax(90px,38%) 1fr 48px;gap:8px;align-items:center;margin:6px 0;font-size:14px}
+  .bars .t{height:10px;background:rgba(255,255,255,.06);border-radius:99px;overflow:hidden}
+  .bars .f{height:100%;background:var(--brand);border-radius:99px}
+  .bars .n{text-align:left;color:var(--muted);font-variant-numeric:tabular-nums}
+  .fb{border-top:1px solid var(--line);padding:12px 0}
+  .fb:first-child{border-top:0}
+  .fb .meta{font-size:12.5px;color:var(--muted)}
+  .fb .msg{white-space:pre-wrap;margin:6px 0;word-break:break-word}
+  .tag{display:inline-block;font-size:12px;padding:1px 8px;border-radius:99px;border:1px solid var(--line)}
+  .tag.bug{color:var(--bad)} .tag.idea{color:var(--gold)} .tag.done{color:var(--ok)}
+  .legend{display:flex;gap:14px;font-size:12.5px;color:var(--muted);margin-top:6px}
+  .legend i{display:inline-block;width:10px;height:10px;border-radius:3px;margin-left:5px;vertical-align:-1px}
+  .err{color:var(--bad)}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <header>
+    <div class="logo"><img src="/img/icon.png" alt="">لوحة غفوة</div>
+    <div class="row" id="userBox" hidden>
+      <select id="range"><option value="7">آخر 7 أيام</option><option value="30" selected>آخر 30 يوم</option><option value="90">آخر 90 يوم</option></select>
+      <button class="ghost" id="signOut">خروج</button>
+    </div>
+  </header>
+
+  <div id="login" class="center" hidden>
+    <p class="muted">هذي الصفحة خاصة بصاحب التطبيق فقط.</p>
+    <button id="signIn">الدخول بحساب Google</button>
+    <p id="loginErr" class="err"></p>
+  </div>
+
+  <div id="loading" class="center muted">جاري التحميل…</div>
+
+  <main id="app" hidden>
+    <div class="kpis" id="kpis"></div>
+
+    <div class="card">
+      <h2>المستخدمين النشطين والتثبيتات يومياً</h2>
+      <div id="chart"></div>
+      <div class="legend"><span><i style="background:#6B4FBB"></i>نشطين</span><span><i style="background:#F3D98B"></i>تثبيت جديد</span></div>
+    </div>
+
+    <div class="grid2">
+      <div class="card"><h2>أكثر القصص تشغيلاً</h2><div class="bars" id="plays"></div></div>
+      <div class="card"><h2>أكثر الأحداث داخل التطبيق</h2><div class="bars" id="events"></div></div>
+    </div>
+
+    <div class="card">
+      <div class="row" style="justify-content:space-between">
+        <h2 style="margin:0">مشاكل واقتراحات المستخدمين</h2>
+        <select id="fbFilter"><option value="new">الجديدة</option><option value="done">المحلولة</option><option value="all">الكل</option></select>
+      </div>
+      <div id="feedback"></div>
+    </div>
+    <p class="muted" style="font-size:12.5px">الأرقام مجهولة الهوية: عدادات يومية فقط بدون أي معرّف للجهاز أو المستخدم. اليوم محسوب بتوقيت السعودية.</p>
+  </main>
+</div>
+
+<script type="module">
+import { initializeApp } from "https://www.gstatic.com/firebasejs/11.10.0/firebase-app.js";
+import { getAuth, GoogleAuthProvider, signInWithPopup, onAuthStateChanged, signOut } from "https://www.gstatic.com/firebasejs/11.10.0/firebase-auth.js";
+import { getFirestore, collection, query, where, orderBy, limit, getDocs, doc, updateDoc, documentId } from "https://www.gstatic.com/firebasejs/11.10.0/firebase-firestore.js";
+
+const app = initializeApp({
+  apiKey: "AIzaSyB4CXTpPlLp6hBJ9rePT5StgeDUakgHfFU",
+  authDomain: "ghafwa-c099b.firebaseapp.com",
+  projectId: "ghafwa-c099b",
+  storageBucket: "ghafwa-c099b.firebasestorage.app",
+  messagingSenderId: "77148480193",
+  appId: "1:77148480193:web:9f97399e27581a506daa40"
+});
+const auth = getAuth(app), db = getFirestore(app);
+const $ = id => document.getElementById(id);
+const esc = s => String(s ?? "").replace(/[&<>"']/g, c => ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+const fmt = n => Number(n || 0).toLocaleString("ar-SA");
+
+const STORY_NAMES = { summan_night:"ليلة في برّ الصمّان", gulf_shore:"شاطئ الليل في الخليج", soudah_fog:"ضباب السودة", night_train:"قطار الشمال الليلي", mud_house_rain:"بيت الطين في ليلة مطر" };
+const EVENT_NAMES = {
+  story_start:"تشغيل قصة", story_complete:"إكمال قصة", mix_play:"تشغيل خلطة أصوات", preset_play:"تشغيل خلطة جاهزة",
+  sound_toggle:"تشغيل/إيقاف صوت", timer_set:"ضبط مؤقت", sleep_mode_start:"وضع النوم", breathing_done:"إكمال تمرين تنفّس",
+  adhkar_open:"فتح الأذكار", nap_start:"قيلولة", morning_checkin:"تسجيل الصباح", paywall_view:"شاشة بلس",
+  purchase_start:"بدء اشتراك", purchase_done:"اشتراك مكتمل", purchase_restore:"استرجاع اشتراك", rewarded_unlock:"فتح بإعلان",
+  locked_story_choice:"ضغط على قصة مقفلة", alarm_test:"تجربة المنبه", prayer_gps:"تفعيل موقعي للفجر",
+  feedback_sent:"إرسال ملاحظة", support_contact:"تواصل بالإيميل"
+};
+
+function saudiDay(d){ const x = new Date(d.getTime() + 3*3600e3); return x.toISOString().slice(0,10); }
+
+$("signIn").onclick = async () => {
+  $("loginErr").textContent = "";
+  try { await signInWithPopup(auth, new GoogleAuthProvider()); }
+  catch(e){ $("loginErr").textContent = "ما تم الدخول: " + (e.code || e.message); }
+};
+$("signOut").onclick = () => signOut(auth);
+$("range").onchange = () => loadStats();
+$("fbFilter").onchange = () => loadFeedback();
+
+onAuthStateChanged(auth, async user => {
+  $("loading").hidden = true;
+  if (!user){ $("login").hidden = false; $("app").hidden = true; $("userBox").hidden = true; return; }
+  $("login").hidden = true;
+  try {
+    await Promise.all([loadStats(), loadFeedback()]);
+    $("app").hidden = false; $("userBox").hidden = false;
+  } catch(e){
+    $("login").hidden = false;
+    $("loginErr").textContent = e.code === "permission-denied" ? "هذا الحساب ما له صلاحية على اللوحة." : ("خطأ: " + (e.code || e.message));
+    await signOut(auth);
+  }
+});
+
+async function loadStats(){
+  const days = Number($("range").value);
+  const from = saudiDay(new Date(Date.now() - (days-1)*864e5));
+  const snap = await getDocs(query(collection(db,"stats"), where(documentId(), ">=", from), orderBy(documentId())));
+  const byDay = {}; snap.forEach(d => byDay[d.id] = d.data());
+  const list = [];
+  for (let i = days-1; i >= 0; i--){ const k = saudiDay(new Date(Date.now() - i*864e5)); list.push([k, byDay[k] || {}]); }
+
+  const sum = f => list.reduce((a,[,d]) => a + (d[f] || 0), 0);
+  const today = list[list.length-1][1];
+  const avgActive = Math.round(sum("active") / Math.max(1, list.filter(([,d]) => d.active).length));
+  const plays = {}, events = {};
+  list.forEach(([,d]) => {
+    for (const [k,v] of Object.entries(d.plays || {})) plays[k] = (plays[k]||0) + v;
+    for (const [k,v] of Object.entries(d.events || {})) events[k] = (events[k]||0) + v;
+  });
+  const totalPlays = Object.values(plays).reduce((a,b)=>a+b,0);
+  const lastWithLang = sum("ar") + sum("en");
+  const arPct = lastWithLang ? Math.round(sum("ar")*100/lastWithLang) : 0;
+
+  $("kpis").innerHTML = [
+    [fmt(today.active), "نشطين اليوم"],
+    [fmt(avgActive), "متوسط النشطين يومياً"],
+    [fmt(sum("installs")), "تثبيت جديد بالفترة"],
+    [fmt(totalPlays), "تشغيل قصص بالفترة"],
+    [fmt(today.plus), "مشتركين بلس نشطين اليوم"],
+    [fmt(today.fajrOn), "مفعّلين منبه الفجر (اليوم)"],
+    [arPct + "٪", "يستخدمون العربي"],
+    [fmt(sum("feedback")), "ملاحظات وصلت بالفترة"],
+  ].map(([b,s]) => `<div class="kpi"><b>${b}</b><span>${s}</span></div>`).join("");
+
+  drawChart(list);
+  bars("plays", plays, k => STORY_NAMES[k] || k.replace(/_/g," "));
+  bars("events", events, k => EVENT_NAMES[k] || k.replace(/_/g," "));
+}
+
+function bars(id, obj, label){
+  const rows = Object.entries(obj).sort((a,b) => b[1]-a[1]).slice(0,12);
+  if (!rows.length){ $(id).innerHTML = '<p class="muted">ما فيه بيانات للحين.</p>'; return; }
+  const max = rows[0][1];
+  $(id).innerHTML = rows.map(([k,v]) => `<div class="r"><span>${esc(label(k))}</span><div class="t"><div class="f" style="width:${(v/max*100).toFixed(1)}%"></div></div><span class="n">${fmt(v)}</span></div>`).join("");
+}
+
+function drawChart(list){
+  const W = 1000, H = 260, pl = 40, pr = 10, pt = 10, pb = 28;
+  const act = list.map(([,d]) => d.active || 0), ins = list.map(([,d]) => d.installs || 0);
+  const max = Math.max(4, ...act, ...ins);
+  const step = Math.pow(10, Math.floor(Math.log10(max))); const top = Math.ceil(max/step)*step;
+  const x = i => pl + (W-pl-pr) * (list.length === 1 ? 0.5 : i/(list.length-1));
+  const y = v => pt + (H-pt-pb) * (1 - v/top);
+  const path = arr => arr.map((v,i) => (i?"L":"M") + x(i).toFixed(1) + " " + y(v).toFixed(1)).join(" ");
+  let g = "";
+  for (let k = 0; k <= 4; k++){ const v = top*k/4, yy = y(v);
+    g += `<line x1="${pl}" x2="${W-pr}" y1="${yy}" y2="${yy}" stroke="rgba(255,255,255,.07)"/><text x="${pl-6}" y="${yy+4}" fill="#B9B0D6" font-size="12" text-anchor="end">${fmt(Math.round(v))}</text>`; }
+  const every = Math.ceil(list.length/8);
+  list.forEach(([k],i) => { if (i % every === 0 || i === list.length-1) g += `<text x="${x(i)}" y="${H-8}" fill="#B9B0D6" font-size="12" text-anchor="middle">${k.slice(5)}</text>`; });
+  const dots = act.map((v,i) => `<circle cx="${x(i)}" cy="${y(v)}" r="3" fill="#6B4FBB"><title>${list[i][0]}: ${v} نشط، ${ins[i]} تثبيت</title></circle>`).join("");
+  $("chart").innerHTML = `<svg viewBox="0 0 ${W} ${H}" dir="ltr" role="img" aria-label="رسم النشطين والتثبيتات">${g}
+    <path d="${path(act)}" fill="none" stroke="#6B4FBB" stroke-width="2.5"/>
+    <path d="${path(ins)}" fill="none" stroke="#F3D98B" stroke-width="2"/>${dots}</svg>`;
+}
+
+async function loadFeedback(){
+  const f = $("fbFilter").value;
+  const q = f === "all"
+    ? query(collection(db,"feedback"), orderBy("createdAt","desc"), limit(100))
+    : query(collection(db,"feedback"), where("status","==",f), limit(100));
+  const snap = await getDocs(q);
+  const items = []; snap.forEach(d => items.push({ id: d.id, ...d.data() }));
+  items.sort((a,b) => (b.createdAt?.toMillis?.() || 0) - (a.createdAt?.toMillis?.() || 0));
+  if (!items.length){ $("feedback").innerHTML = '<p class="muted">ما فيه رسائل هنا.</p>'; return; }
+  $("feedback").innerHTML = items.map(it => {
+    const when = it.createdAt?.toDate ? it.createdAt.toDate().toLocaleString("ar-SA", { timeZone: "Asia/Riyadh", dateStyle: "medium", timeStyle: "short" }) : "";
+    const type = it.type === "bug" ? '<span class="tag bug">مشكلة</span>' : '<span class="tag idea">اقتراح</span>';
+    const done = it.status === "done";
+    return `<div class="fb">
+      <div class="row" style="justify-content:space-between">
+        <div class="row">${type}${done ? '<span class="tag done">محلولة</span>' : ""}<span class="meta">${esc(when)}</span></div>
+        <button class="ghost" data-id="${esc(it.id)}" data-to="${done ? "new" : "done"}">${done ? "إرجاعها جديدة" : "تم الحل ✓"}</button>
+      </div>
+      <div class="msg">${esc(it.msg)}</div>
+      <div class="meta">${it.contact ? "للتواصل: " + esc(it.contact) + " · " : ""}نسخة ${esc(it.version)} · ${esc(it.os)} · ${esc(it.lang)} · ${esc(it.city)}</div>
+    </div>`;
+  }).join("");
+  $("feedback").querySelectorAll("button[data-id]").forEach(b => b.onclick = async () => {
+    b.disabled = true;
+    try { await updateDoc(doc(db,"feedback",b.dataset.id), { status: b.dataset.to }); await loadFeedback(); }
+    catch(e){ b.disabled = false; alert("ما تم التحديث: " + (e.code || e.message)); }
+  });
+}
+</script>
+</body>
+</html>
