@@ -227,3 +227,5 @@ footer a{color:var(--muted)}
 .dawn,.trust,.join,.en{text-shadow:0 2px 28px rgba(20,11,46,.6)}
 .join .sublead,.en p{color:#d9d2f0}
 .dawn .clock,.dawn .big{text-shadow:none}
+.tile.loading .ic{animation:tilePulse 1s ease-in-out infinite}
+@keyframes tilePulse{50%{opacity:.35}}
