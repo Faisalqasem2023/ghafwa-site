@@ -1,0 +1,3 @@
+User-agent: *
+Allow: /
+Sitemap: https://ghafwa.app/sitemap.xml
