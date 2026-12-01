@@ -222,3 +222,8 @@ footer a{color:var(--muted)}
   *,*::before,*::after{animation:none!important;transition:none!important;scroll-behavior:auto!important}
   .reveal{opacity:1;transform:none}
 }
+
+/* keep light text readable over the dawn sky */
+.dawn,.trust,.join,.en{text-shadow:0 2px 28px rgba(20,11,46,.6)}
+.join .sublead,.en p{color:#d9d2f0}
+.dawn .clock,.dawn .big{text-shadow:none}

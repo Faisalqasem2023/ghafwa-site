@@ -2,10 +2,6 @@
 // In the hero it floats large beside the title; as you scroll it rises into the sky,
 // stars twinkle, mist drifts, and near the end the horizon warms into Fajr.
 import * as THREE from "three";
-import { EffectComposer } from "./jsm/postprocessing/EffectComposer.js";
-import { RenderPass } from "./jsm/postprocessing/RenderPass.js";
-import { UnrealBloomPass } from "./jsm/postprocessing/UnrealBloomPass.js";
-import { OutputPass } from "./jsm/postprocessing/OutputPass.js";
 import { RoomEnvironment } from "./jsm/environments/RoomEnvironment.js";
 
 const canvas = document.getElementById("sky");
@@ -25,7 +21,7 @@ function start() {
   renderer.setPixelRatio(Math.min(devicePixelRatio, small ? 1.5 : 1.75));
   renderer.outputColorSpace = THREE.SRGBColorSpace;
   renderer.toneMapping = THREE.ACESFilmicToneMapping;
-  renderer.toneMappingExposure = small ? 0.8 : 1.05;
+  renderer.toneMappingExposure = 1.0;
 
   const NIGHT = new THREE.Color("#140B2E"), DAWN = new THREE.Color("#3b2a6e");
   const scene = new THREE.Scene();
@@ -46,13 +42,13 @@ function start() {
       void main(){
         float h = vP.y;
         vec3 top = mix(vec3(.035,.02,.10), vec3(.16,.11,.34), uDawn);
-        vec3 mid = mix(vec3(.09,.05,.21), vec3(.36,.24,.55), uDawn);
-        vec3 hor = mix(vec3(.19,.11,.38), vec3(1.,.74,.50), uDawn);
+        vec3 mid = mix(vec3(.09,.05,.21), vec3(.27,.17,.45), uDawn);
+        vec3 hor = mix(vec3(.19,.11,.38), vec3(.78,.50,.52), uDawn);
         vec3 c = mix(hor, mid, smoothstep(-.02,.2,h));
         c = mix(c, top, smoothstep(.2,.75,h));
         float sun = pow(max(dot(vP, normalize(vec3(0.,.03,-1.))),0.), 14.);
-        c += vec3(1.,.8,.5) * sun * uDawn * 1.2;
-        gl_FragColor = vec4(pow(c, vec3(2.2)),1.);
+        c += vec3(1.,.8,.5) * sun * uDawn * .55;
+        gl_FragColor = vec4(c,1.);
       }`
   });
   scene.add(new THREE.Mesh(new THREE.SphereGeometry(500, 32, 16), domeMat));
@@ -117,7 +113,7 @@ function start() {
   crescentGeo.center();
   const gold = new THREE.MeshPhysicalMaterial({
     color: "#E9BE5C", metalness: 1, roughness: 0.28, clearcoat: 1, clearcoatRoughness: 0.15,
-    envMap: envTex, envMapIntensity: small ? 0.8 : 1.25, emissive: new THREE.Color("#a7823a"), emissiveIntensity: small ? 0 : 0.12
+    envMap: envTex, envMapIntensity: 1.0, emissive: new THREE.Color("#a7823a"), emissiveIntensity: 0.15
   });
   const crescent = new THREE.Mesh(crescentGeo, gold);
   crescent.rotation.z = 0.35;
@@ -127,7 +123,7 @@ function start() {
   crescentRig.add(spinner);
   // halo behind it
   const halo = new THREE.Sprite(new THREE.SpriteMaterial({ map: glowTexture("243,217,139", "141,114,225"), transparent: true, depthWrite: false, blending: THREE.AdditiveBlending, fog: false }));
-  halo.scale.set(6.5, 6.5, 1); halo.position.z = -0.6;
+  halo.scale.set(5.2, 5.2, 1); halo.position.z = -0.6;
   crescentRig.add(halo);
   camera.add(crescentRig);
 
@@ -140,8 +136,8 @@ function start() {
   }
 
   // lights for the crescent (camera space) and dunes (world)
-  const key = new THREE.DirectionalLight("#fff1cf", small ? 1.4 : 2.4); key.position.set(-3, 4, 5); camera.add(key); key.target = crescent;
-  const rim = new THREE.PointLight("#8D72E1", small ? 8 : 40, 30); rim.position.set(3, -1, -3); camera.add(rim);
+  const key = new THREE.DirectionalLight("#fff1cf", 2.0); key.position.set(-3, 4, 5); camera.add(key); key.target = crescent;
+  const rim = new THREE.PointLight("#8D72E1", 25, 30); rim.position.set(3, -1, -3); camera.add(rim);
   const moonLight = new THREE.DirectionalLight("#bfaeff", 0.9); moonLight.position.set(-20, 30, -60); scene.add(moonLight);
   const hemi = new THREE.HemisphereLight("#6B4FBB", "#0b0620", 0.6); scene.add(hemi);
 
@@ -226,12 +222,6 @@ function start() {
   scene.add(shoot);
   let shootT = -1, nextShoot = 3;
 
-  /* ---------- post: bloom ---------- */
-  const composer = new EffectComposer(renderer);
-  composer.addPass(new RenderPass(scene, camera));
-  const bloom = new UnrealBloomPass(new THREE.Vector2(256, 256), small ? 0.28 : 0.65, small ? 0.15 : 0.5, 0.85);
-  composer.addPass(bloom);
-  composer.addPass(new OutputPass());
 
   /* ---------- state ---------- */
   let mx = 0, my = 0, tmx = 0, tmy = 0, scrollP = 0, sp = 0, heroK = 0, hk = 0, soundBoost = 0, activeSounds = 0, portrait = false;
@@ -257,7 +247,6 @@ function start() {
     const w = innerWidth, h = innerHeight;
     portrait = w < h * 0.9;
     renderer.setSize(w, h, false);
-    composer.setSize(w, h);
     camera.aspect = w / h;
     camera.fov = portrait ? 62 : 50;
     camera.updateProjectionMatrix();
@@ -266,7 +255,7 @@ function start() {
     if (portrait) HERO.set(0, vh * 0.24, -dist); else HERO.set(-vw * 0.24, vh * 0.02, -dist);
     // far away (x2.6) so it reads as the moon in the sky; keep it in the top-left corner, clear of text
     const far = dist * 2.6, fh = vh * 2.6, fw = fh * camera.aspect;
-    SKY.set(-fw * (portrait ? 0.36 : 0.40), fh * (portrait ? 0.38 : 0.36), -far);
+    SKY.set(fw * (portrait ? -0.36 : 0.40), fh * (portrait ? 0.38 : 0.37), -far);
   }
   addEventListener("resize", resize); resize();
 
@@ -296,11 +285,11 @@ function start() {
     tmp.y += Math.sin(t * 0.8) * 0.12 * motion * (1 - k * 0.6);
     crescentRig.position.copy(tmp);
     const s = (0.5 + ease(intro) * 0.5) * (portrait ? 1.0 : 1.85) * (1 - k * 0.2);
-    crescentRig.scale.setScalar(s);
+    crescentRig.scale.setScalar(s * (1 - THREE.MathUtils.smoothstep(dawnS, 0.35, 0.75)));
     spinner.rotation.y = (Math.sin(t * 0.35) * 0.45 + mx * 0.9) * motion + hk * Math.PI * 0.6;
     spinner.rotation.x = (my * 0.5 + Math.sin(t * 0.27) * 0.08) * motion;
-    halo.material.opacity = (0.7 + 0.3 * Math.sin(t * 0.9)) * (1 - dawnS * 0.8) * intro * (portrait ? 0.6 : 1);
-    crescentRig.visible = dawnS < 0.97;
+    halo.material.opacity = (0.45 + 0.15 * Math.sin(t * 0.9)) * (1 - dawnS * 0.8) * intro * (portrait ? 0.7 : 1);
+    crescentRig.visible = dawnS < 0.75;
 
     starMat.uniforms.uTime.value = t * motion;
     starMat.uniforms.uFade.value = (1 - dawnS * 0.85) * (0.3 + intro * 0.7);
@@ -313,7 +302,6 @@ function start() {
 
     ffMat.uniforms.uTime.value = t * motion;
     ffMat.uniforms.uBoost.value = soundBoost;
-    bloom.strength = (small ? 0.28 : 0.65) * (1 - dawnS * 0.35);
 
     if (!reduce) {
       if (shootT < 0 && t > nextShoot) { shootT = 0; shoot.position.set(-50 + Math.random() * 80, 50 + Math.random() * 25, -110); }
@@ -323,7 +311,7 @@ function start() {
         if (shootT > 0.9) { shootT = -1; nextShoot = t + 5 + Math.random() * 9; shootMat.opacity = 0; }
       }
     }
-    composer.render();
+    renderer.render(scene, camera);
   }
   frame();
   document.documentElement.classList.add("gl-on");
