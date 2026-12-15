@@ -5,7 +5,7 @@ body.night{
   --accent:#3D7BFF;--focus:#5B8CFF;--sea1:#2DE1C2;--sea2:#0BA5E9;--sea3:#0B5CFF;--gold:#F2B705;
   background:var(--paper);color:var(--ink);color-scheme:dark;overflow-x:clip;
 }
-.night .top{position:sticky;top:0;z-index:20;max-width:none;padding-inline:max(20px,4vw);background:rgba(6,8,15,.6);backdrop-filter:saturate(1.4) blur(14px);-webkit-backdrop-filter:saturate(1.4) blur(14px);border-bottom:1px solid transparent;transition:border-color .3s}
+.night .top{position:sticky;top:0;z-index:20;max-width:none;padding-inline:max(20px,4vw);background:rgba(6,8,15,.94);border-bottom:1px solid transparent;transition:border-color .3s}
 .night .top.scrolled{border-color:var(--line)}
 .night .foot{border-color:var(--line)}
 .h-wrap{max-width:1180px;margin:0 auto;padding-inline:max(20px,4vw)}
@@ -20,8 +20,7 @@ body.night{
 .h-hero::after{content:"";position:absolute;inset:auto 0 0;height:40%;background:linear-gradient(transparent,var(--paper));z-index:-1;pointer-events:none}
 .h-hero-in{padding:40px 20px 80px}
 .h-name{font-size:clamp(120px,24vw,300px);line-height:.9;font-weight:700;margin:0;letter-spacing:0;
-  background:linear-gradient(180deg,#fff 30%,rgba(255,255,255,.55));-webkit-background-clip:text;background-clip:text;color:transparent;
-  filter:drop-shadow(0 20px 60px rgba(11,92,255,.35))}
+  background:linear-gradient(180deg,#fff 30%,rgba(255,255,255,.55));-webkit-background-clip:text;background-clip:text;color:transparent;}
 .h-say{font-size:clamp(24px,3.2vw,40px);line-height:1.5;font-weight:500;margin:18px auto 14px;max-width:18em}
 .h-lede{color:var(--muted);font-size:clamp(16px,1.5vw,19px);max-width:34em;margin:0 auto 34px}
 .h-actions{display:flex;gap:12px;justify-content:center;flex-wrap:wrap}
@@ -53,7 +52,7 @@ body.night{
 /* ——— Scroll story with a sticky phone ——— */
 .h-story{display:grid;grid-template-columns:1fr 1fr;gap:clamp(30px,6vw,100px)}
 .h-stick{position:sticky;top:calc(50vh - 330px);height:660px;display:grid;place-items:center}
-.h-glow{position:absolute;width:520px;height:520px;border-radius:50%;background:radial-gradient(circle,rgba(11,165,233,.35),rgba(11,92,255,.12) 45%,transparent 70%);filter:blur(20px)}
+.h-glow{position:absolute;width:520px;height:520px;border-radius:50%;background:radial-gradient(circle,rgba(11,165,233,.3),rgba(11,92,255,.1) 45%,transparent 70%)}
 .h-steps{padding-block:12vh}
 .h-step{min-height:72vh;display:flex;flex-direction:column;justify-content:center;opacity:.22;transition:opacity .5s}
 .h-step.on{opacity:1}
@@ -109,8 +108,8 @@ body.night{
 .seg{display:inline-flex;gap:4px;padding:5px;border-radius:99px;background:rgba(255,255,255,.05);border:1px solid var(--line);margin:34px 0 40px;flex-wrap:wrap;justify-content:center}
 .seg button{font:inherit;font-size:15px;padding:9px 20px;border-radius:99px;border:0;background:transparent;color:var(--muted);cursor:pointer;transition:background .25s,color .25s}
 .seg button[aria-pressed="true"]{background:#fff;color:#06080F}
-.voice{font-size:clamp(26px,3.6vw,48px);line-height:1.6;font-weight:500;max-width:22em;margin:0 auto;min-height:4.8em;transition:opacity .25s,filter .25s}
-.voice.fade{opacity:0;filter:blur(6px)}
+.voice{font-size:clamp(26px,3.6vw,48px);line-height:1.6;font-weight:500;max-width:22em;margin:0 auto;min-height:4.8em;transition:opacity .25s}
+.voice.fade{opacity:0}
 .asked{color:var(--muted);margin:0}
 
 /* ——— Bento of everyday things ——— */
@@ -157,7 +156,7 @@ body.night{
 
 /* ——— Closing ——— */
 .h-end{text-align:center;overflow:hidden}
-.h-end svg{width:clamp(180px,24vw,300px);height:auto;display:block;margin:0 auto 30px;filter:drop-shadow(0 20px 60px rgba(11,165,233,.5))}
+.h-end svg{width:clamp(180px,24vw,300px);height:auto;display:block;margin:0 auto 30px;}
 .h-end .h-sub{margin:0 auto 32px}
 
 /* scroll reveal */
@@ -171,7 +170,7 @@ body.night{
   .h-glow{width:340px;height:340px}
   .h-steps{padding-block:0;position:relative;z-index:2}
   .h-step{min-height:60vh;justify-content:flex-end;padding-bottom:6vh}
-  .h-step > *{background:rgba(6,8,15,.82);backdrop-filter:blur(8px)}
+  .h-step > *{background:rgba(6,8,15,.9)}
   .h-step{opacity:.0}.h-step.on{opacity:1}
   .h-two{grid-template-columns:1fr}
   .bento{grid-template-columns:1fr 1fr}

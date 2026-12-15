@@ -19,7 +19,7 @@
     svg.setAttribute('width', 0); svg.setAttribute('height', 0); svg.style.position = 'absolute';
     const path = document.createElementNS('http://www.w3.org/2000/svg', 'path');
     path.setAttribute('d', KNOT_D); svg.append(path); document.body.append(svg);
-    const L = path.getTotalLength(), S = 240, pts = [];
+    const L = path.getTotalLength(), S = 150, pts = [];
     for (let i = 0; i <= S; i++) { const p = path.getPointAtLength((L * i) / S); pts.push([p.x, p.y]); }
     const nrm = pts.map((p, i) => {
       const a = pts[Math.max(0, i - 1)], b = pts[Math.min(S, i + 1)];
@@ -28,7 +28,7 @@
     });
     let W, H, k, ox, oy, dpr, grad, visible = true;
     const fit = () => {
-      dpr = Math.min(devicePixelRatio || 1, 2);
+      dpr = Math.min(devicePixelRatio || 1, 1.5);
       W = cv.clientWidth; H = cv.clientHeight;
       cv.width = W * dpr; cv.height = H * dpr; ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
       k = Math.min((W * 1.05) / 100, (H * 0.95) / 78);
@@ -36,13 +36,12 @@
       grad = ctx.createLinearGradient(ox + 14 * k, oy + 16 * k, ox + 106 * k, oy + 92 * k);
       grad.addColorStop(0, 'rgba(45,225,194,.55)'); grad.addColorStop(.55, 'rgba(11,165,233,.5)'); grad.addColorStop(1, 'rgba(11,92,255,.55)');
     };
-    const N = 46;
+    const N = 30;
     const draw = (t) => {
       ctx.clearRect(0, 0, W, H);
-      ctx.globalCompositeOperation = 'lighter';
-      ctx.strokeStyle = grad; ctx.lineWidth = 1.3;
+            ctx.strokeStyle = grad; ctx.lineWidth = 1.5;
       for (let j = 0; j < N; j++) {
-        const off = (j - N / 2) * 0.16;
+        const off = (j - N / 2) * 0.24;
         ctx.globalAlpha = 0.12 + 0.75 * Math.pow(1 - Math.abs(j - N / 2) / (N / 2), 1.5);
         ctx.beginPath();
         for (let i = 0; i <= S; i++) {
@@ -55,7 +54,7 @@
         ctx.stroke();
       }
       // the gold dot, breathing
-      ctx.globalAlpha = 1; ctx.globalCompositeOperation = 'source-over';
+      ctx.globalAlpha = 1;
       const r = 6 * k * (1 + Math.sin(t * 0.002) * 0.04), cx = ox + 102 * k, cy = oy + 26 * k;
       const g = ctx.createRadialGradient(cx, cy, r * 0.8, cx, cy, r * 2.2);
       g.addColorStop(0, 'rgba(242,183,5,.28)'); g.addColorStop(1, 'rgba(242,183,5,0)');
@@ -66,7 +65,9 @@
     if (still) draw(0);
     else {
       new IntersectionObserver(([e]) => { visible = e.isIntersecting; }).observe(cv);
-      const loop = (t) => { if (visible && !document.hidden) draw(t); requestAnimationFrame(loop); };
+      // ~30 fps is plenty for a slow ribbon and halves the GPU work.
+      let last = 0;
+      const loop = (t) => { if (visible && !document.hidden && t - last > 33) { last = t; draw(t); } requestAnimationFrame(loop); };
       requestAnimationFrame(loop);
     }
   }
