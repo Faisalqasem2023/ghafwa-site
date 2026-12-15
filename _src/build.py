@@ -17,6 +17,9 @@ ROOT = Path(__file__).resolve().parent.parent
 SRC = ROOT / "_src"
 CFG = json.loads((SRC / "site.json").read_text(encoding="utf-8"))
 
+# Bumped on every build so browsers fetch the new CSS/JS instead of a cached copy.
+VERSION = __import__("time").strftime("%Y%m%d%H%M")
+
 PLACEHOLDERS = {
     "[اسم الجهة]": "entity",
     "[المدينة]": "city",
@@ -127,6 +130,7 @@ def md_to_html(md: str):
 def parts(text: str) -> str:
     for name in ("head", "header", "footer"):
         text = text.replace("{{%s}}" % name, (SRC / f"{name}.part").read_text(encoding="utf-8").strip())
+    text = text.replace("{{v}}", VERSION)
     return text.replace("{{email}}", CFG.get("email", "").strip())
 
 
