@@ -13,82 +13,116 @@
 <meta property="og:locale" content="ar_SA">
 <meta name="twitter:card" content="summary_large_image">
 <script type="application/ld+json">{"@context":"https://schema.org","@type":"SoftwareApplication","name":"سند","applicationCategory":"ProductivityApplication","operatingSystem":"iOS, Android","inLanguage":"ar","url":"https://ghafwa.app/","offers":{"@type":"Offer","price":"0","priceCurrency":"SAR"}}</script>
+<script defer src="/js/home.js"></script>
 </head>
 <body>
 {{header}}
-<main id="main">
+<main id="main" class="home">
 
-<section class="hero">
+<section class="hero wrap">
   <div>
-    <svg class="hero-mark" viewBox="10 14 100 78" role="img" aria-label="شعار سند"><defs><linearGradient id="knot-big" x1="14" y1="16" x2="106" y2="92" gradientUnits="userSpaceOnUse"><stop offset="0" stop-color="#2DE1C2"/><stop offset=".55" stop-color="#0BA5E9"/><stop offset="1" stop-color="#0B5CFF"/></linearGradient></defs><path pathLength="300" d="M18 76 C18 44 38 42 38 62 C38 84 58 84 58 50 C58 18 80 16 80 50 C80 86 102 84 102 46" fill="none" stroke="url(#knot-big)" stroke-width="12" stroke-linecap="round" stroke-linejoin="round"/><circle cx="102" cy="26" r="7.5" fill="#F2B705"/></svg>
     <h1>سند</h1>
     <p class="say">مساعد ذكي يفهم لهجتك، ويقول لك من وين جاب الجواب.</p>
-    <p class="lede">اسأله عن شغلك ودراستك وأمورك اليومية. يكتب ويلخّص ويشرح، ويقرأ ملفاتك وصورك، وتحت كل جواب يقول لك بصراحة كم هو متأكد ووش اللي يستاهل تتحقق منه.</p>
-    <div class="actions">
-      <a class="btn" href="#isnad">شوف وش يميّزه</a>
+    <p class="lede">اسأله عن شغلك ودراستك وأمورك اليومية. يكتب ويلخّص ويشرح، ويقرأ ملفاتك، وتحت كل جواب يقول لك بصراحة كم هو متأكد.</p>
+    <div class="actions"><a class="btn" href="#isnad">جرّب الإسناد بنفسك</a></div>
+    <p class="soon"><i aria-hidden="true"></i>ينزل قريبًا على App Store وGoogle Play.</p>
+  </div>
+
+  <div class="stage">
+    <svg class="ribbon" viewBox="10 14 100 78" preserveAspectRatio="xMidYMid meet" aria-hidden="true"><defs><linearGradient id="rib" x1="14" y1="16" x2="106" y2="92" gradientUnits="userSpaceOnUse"><stop offset="0" stop-color="#2DE1C2"/><stop offset=".55" stop-color="#0BA5E9"/><stop offset="1" stop-color="#0B5CFF"/></linearGradient></defs><path pathLength="1" d="M18 76 C18 44 38 42 38 62 C38 84 58 84 58 50 C58 18 80 16 80 50 C80 86 102 84 102 46" fill="none" stroke="url(#rib)" stroke-width="12" stroke-linecap="round" stroke-linejoin="round"/><circle cx="102" cy="26" r="7.5" fill="#F2B705"/></svg>
+
+    <div class="device" role="img" aria-label="عرض حي لمحادثة في سند: سؤال، ثم جواب، ثم سطر الإسناد تحته">
+      <div class="screen" aria-hidden="true">
+        <div class="bar">
+          <svg viewBox="0 0 24 24"><path d="M4 7h16M4 12h16M4 17h16"/></svg>
+          <b>سند<small>متوازن</small></b>
+          <svg viewBox="0 0 24 24"><path d="M4 20h4L19 9l-4-4L4 16v4z"/></svg>
+        </div>
+        <div class="chat" id="chat"></div>
+        <div class="input">اكتب لسند...<span class="send"><svg viewBox="0 0 24 24"><path d="M12 19V5M6 11l6-6 6 6"/></svg></span></div>
+      </div>
     </div>
-    <p class="soon">ينزل قريبًا على App Store وGoogle Play.</p>
   </div>
-  <div class="phone"><img src="/img/shots/home.webp" width="780" height="1570" alt="الشاشة الأولى في سند: مساء الخير، وش في بالك اليوم؟ مع اقتراحات مثل خطة مشروع وتلخيص ورسالة رسمية" fetchpriority="high"></div>
 </section>
 
-<section class="feature" id="isnad">
-  <div class="phone"><img src="/img/shots/isnad.webp" width="780" height="1570" alt="نافذة إسناد الجواب: متأكد نوعًا ما، المصدر استنتاج وحساب، وقائمة بما يُتحقق منه قبل الاعتماد" loading="lazy"></div>
+<section class="band" id="isnad"><div class="wrap split">
   <div>
-    <span class="chip"><span class="dot" aria-hidden="true"></span>الإسناد</span>
-    <h2>كل جواب معه سنده</h2>
-    <p>الذكاء الاصطناعي يغلط أحيانًا وهو واثق. سند ما يخبّي هذا عنك: تحت كل جواب سطر صغير يقول لك كم هو متأكد، ومن وين جاب المعلومة، ووش الأشياء اللي لازم تتحقق منها قبل ما تعتمد عليها.</p>
-    <ul class="detail">
-      <li><b>درجة الثقة:</b> واثق، أو متأكد نوعًا ما، أو غير متأكد.</li>
-      <li><b>المصدر:</b> معرفة عامة، أو استنتاج وحساب، أو ملفك اللي أرسلته.</li>
-      <li><b>تحقّق من:</b> الأرقام والتواريخ والأسعار اللي تتغير.</li>
-    </ul>
+    <h2 class="big">كل جواب معه سنده</h2>
+    <p class="sub">الذكاء الاصطناعي يغلط أحيانًا وهو واثق. سند ما يخبّي هذا عنك: تحت كل جواب سطر صغير يقول لك كم هو متأكد، ومن وين جاب المعلومة، ووش اللي لازم تتحقق منه قبل ما تعتمد عليه.</p>
   </div>
-</section>
+  <div class="media">
+    <div class="answer" id="answer">
+      <p class="q">ودي أفتح كوفي صغير، كم أحتاج ميزانية؟</p>
+      <p>تقريبًا ١٢٠ ألف ريال: ٤٥ ألف للديكور، و٣٥ ألف لمكينة الإسبريسو والمعدات، و٢٠ ألف للتراخيص وبضاعة أول شهرين، والباقي احتياطي.</p>
+      <button class="chipbtn" type="button" aria-expanded="false" aria-controls="sheet"><i aria-hidden="true"></i>متأكد نوعًا ما · استنتاج وحساب · تحقّق من ٣</button>
+      <div class="sheet" id="sheet"><div><div class="sheet-in">
+        <h3>إسناد الجواب</h3>
+        <div class="row"><span class="tag">متأكد نوعًا ما</span><span class="tag">استنتاج وحساب</span><span class="tag">معرفة عامة</span></div>
+        <b>تحقّق من هذي قبل ما تعتمد عليها:</b>
+        <ul><li>أسعار الإيجار في حيّك</li><li>رسوم التراخيص الحالية من البلدية</li><li>سعر الكوب عند المنافسين القريبين</li></ul>
+      </div></div></div>
+      <p class="hint" id="hint">اضغط على السطر وشوف وش يطلع.</p>
+    </div>
+  </div>
+</div></section>
 
-<section class="feature flip" id="review">
-  <div class="phone"><img src="/img/shots/review.webp" width="780" height="1570" alt="رد «رأي ثاني» يراجع خطة مشروع بعين ناقدة ويعدد الأشياء التي يغيّرها" loading="lazy"></div>
+<section class="band tint" id="dialect"><div class="wrap split flip">
   <div>
-    <span class="chip">رأي ثاني</span>
-    <h2>اطلب رأي ثاني بضغطة</h2>
-    <p>عجبك الجواب بس ودك تتأكد؟ اضغط «رأي ثاني» ويرجع سند يراجع جوابه بعين ناقدة: وش اللي فاته، ووين ممكن يكون غلطان، ووش اللي يغيّره لو بدأ من جديد.</p>
+    <h2 class="big">يكلمك مثل ما تكلمه</h2>
+    <p class="sub">اختر لهجة الرد، أو خلّه يرد مثل ما تكتب. نفس الفكرة، بالطريقة اللي تريحك.</p>
   </div>
-</section>
+  <div class="media">
+    <p class="asked">سألت: كيف أطلب إجازة من مديري؟</p>
+    <div class="dialects" role="group" aria-label="لهجة الرد">
+      <button type="button" aria-pressed="true" data-d="najdi">نجدية</button>
+      <button type="button" aria-pressed="false" data-d="hijazi">حجازية</button>
+      <button type="button" aria-pressed="false" data-d="gulf">خليجية</button>
+      <button type="button" aria-pressed="false" data-d="egy">مصرية</button>
+      <button type="button" aria-pressed="false" data-d="msa">فصحى</button>
+    </div>
+    <p class="bubble" id="bubble" aria-live="polite">قل له: ودّي آخذ إجازة أسبوع من الأحد الجاي، وخلّصت اللي عليّ وسلّمت الشغل لخالد. وش رايك؟</p>
+  </div>
+</div></section>
 
-<section class="feature" id="dialect">
-  <div class="phone"><img src="/img/shots/dialect.webp" width="780" height="1570" alt="محادثة في المظهر الداكن على خلفية السدو، فيها جدول تكاليف مشروع" loading="lazy"></div>
+<section class="band" id="review"><div class="wrap split">
   <div>
-    <span class="chip">لهجتك ومظهرك</span>
-    <h2>يكلمك مثل ما تكلمه</h2>
-    <p>اختر لهجة الرد: نجدية، أو حجازية، أو خليجية، أو بيضاء مفهومة للكل، أو فصحى، أو خلّه يرد مثل ما تكتب. ورتّب المظهر على ذوقك بخلفيات مرسومة من بيئتنا، مثل السدو والكثبان وليل البر، بالوضع الفاتح أو الداكن.</p>
+    <h2 class="big">وتبي رأي ثاني؟</h2>
+    <p class="sub">بضغطة يرجع سند يراجع جوابه بعين ناقدة: وش اللي فاته، ووين ممكن يكون غلطان، ووش اللي يغيّره.</p>
   </div>
-</section>
+  <div class="media duo">
+    <div class="card"><h3>الجواب</h3><p>خطتك ممتازة: ٣٠٠ كوب باليوم من أول شهر، والأرباح تغطي التكاليف خلال ٨ شهور.</p></div>
+    <button class="btn quiet reveal-btn" type="button" id="reviewBtn" aria-controls="critique" aria-expanded="false">رأي ثاني</button>
+    <div class="card critique" id="critique" hidden><h3>رأي ثاني</h3>
+      <ol><li>٣٠٠ كوب من أول شهر متفائل لكوفي جديد. الأقرب بين ٥٠ و٨٠.</li><li>بهالرقم نقطة التعادل تتأخر لـ ١٤ شهر تقريبًا، مو ٨.</li><li>نسيت عمولة تطبيقات التوصيل، وهي تاكل جزء كبير من ربح الطلبات.</li></ol>
+    </div>
+  </div>
+</div></section>
 
-<section class="can" aria-labelledby="can-title">
-  <h2 class="section-title" id="can-title">وش يقدر يسوي لك</h2>
+<section class="band"><div class="wrap split">
+  <div>
+    <h2 class="big">على ذوقك، فاتح أو داكن</h2>
+    <p class="sub">خلفيات مرسومة من بيئتنا: السدو، والكثبان، وليل البر. وكل محادثاتك محفوظة، تبحث فيها وتثبّت المهم فوق.</p>
+  </div>
+  <div class="media pair">
+    <div class="phone"><img src="/img/shots/home.webp" width="780" height="1570" alt="الشاشة الأولى في سند بالمظهر الفاتح" loading="lazy"></div>
+    <div class="phone"><img src="/img/shots/dialect.webp" width="780" height="1570" alt="محادثة في المظهر الداكن على خلفية السدو" loading="lazy"></div>
+  </div>
+</div></section>
+
+<section class="band can"><div class="wrap">
+  <h2 class="big">وش يقدر يسوي لك</h2>
   <dl>
     <div><dt>يكتب ويرتّب</dt><dd>رسائل رسمية، وخطط مشاريع، وأفكار محتوى، وجداول.</dd></div>
     <div><dt>يقرأ ملفاتك</dt><dd>PDF وصور وروابط: يلخّصها ويطلع لك المهم منها.</dd></div>
     <div><dt>يسمعك</dt><dd>سجّل بصوتك ويحوّله نص، بدون ما تكتب.</dd></div>
     <div><dt>يرسم</dt><dd>وصف الصورة اللي تبيها ويرسمها لك.</dd></div>
     <div><dt>يكمّل الطويل</dt><dd>الإجابات الطويلة ما تنقطع: اضغط «كمّل» ويكمّل من حيث وقف.</dd></div>
-    <div><dt>يحفظ لك</dt><dd>محادثاتك محفوظة، تبحث فيها وتثبّت المهم منها فوق.</dd></div>
+    <div><dt>دردشة مخفية</dt><dd>محادثة ما تنحفظ في حسابك، لما تبي تسأل وتمشي.</dd></div>
   </dl>
-</section>
-
-<section class="trust" aria-labelledby="trust-title"><div class="trust-in">
-  <h2 class="section-title" id="trust-title">محادثاتك لك، مو لأحد ثاني</h2>
-  <ul>
-    <li><b>ما ندرّب عليها</b><span>نستخدم خدمة Gemini المدفوعة اللي تمنع استخدام محتواك في تدريب النماذج.</span></li>
-    <li><b>دردشة مخفية</b><span>محادثة ما تنحفظ في حسابك ولا تدخل الذاكرة.</span></li>
-    <li><b>المرفقات ما تبقى</b><span>الملفات والصور تنحذف تلقائيًا بعد ٩٠ يوم، والتسجيلات الصوتية ما تنحفظ أصلًا.</span></li>
-    <li><b>تحذف كل شيء</b><span>تصدّر محادثاتك متى ما بغيت، وتحذف حسابك من الإعدادات بضغطة.</span></li>
-  </ul>
-  <a href="/privacy">اقرأ سياسة الخصوصية كاملة</a>
 </div></section>
 
-<section class="plans" aria-labelledby="plans-title">
-  <h2 class="section-title" id="plans-title">ابدأ مجانًا</h2>
+<section class="band plans"><div class="wrap">
+  <h2 class="big">ابدأ مجانًا</h2>
   <div class="grid">
     <div class="plan">
       <h3>المجانية</h3>
@@ -102,6 +136,13 @@
     </div>
   </div>
   <p class="note">الأسعار تُعلن مع الإطلاق، والاشتراك عن طريق App Store وGoogle Play.</p>
+</div></section>
+
+<section class="closing wrap">
+  <svg viewBox="10 14 100 78" aria-hidden="true"><defs><linearGradient id="rib2" x1="14" y1="16" x2="106" y2="92" gradientUnits="userSpaceOnUse"><stop offset="0" stop-color="#2DE1C2"/><stop offset=".55" stop-color="#0BA5E9"/><stop offset="1" stop-color="#0B5CFF"/></linearGradient></defs><path d="M18 76 C18 44 38 42 38 62 C38 84 58 84 58 50 C58 18 80 16 80 50 C80 86 102 84 102 46" fill="none" stroke="url(#rib2)" stroke-width="12" stroke-linecap="round" stroke-linejoin="round"/><circle cx="102" cy="26" r="7.5" fill="#F2B705"/></svg>
+  <h2 class="big">سند ينزل قريبًا</h2>
+  <p class="sub" style="margin-inline:auto">على App Store وGoogle Play. وإذا عندك سؤال أو فكرة، راسلنا.</p>
+  <a class="btn" href="mailto:{{email}}">راسلنا</a>
 </section>
 
 </main>
