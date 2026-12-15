@@ -7,8 +7,8 @@
 
   // ——— Hero: a conversation that types itself ———
   const chat = document.getElementById('chat');
-  const KNOT = '<svg class="think" viewBox="10 14 100 78"><path pathLength="1" d="M18 76 C18 44 38 42 38 62 C38 84 58 84 58 50 C58 18 80 16 80 50 C80 86 102 84 102 46" fill="none" stroke="#0BA5E9" stroke-width="12" stroke-linecap="round"/><circle cx="102" cy="26" r="7.5" fill="#F2B705"/></svg>';
-  const PDF = '<svg viewBox="0 0 24 24"><path d="M6 3h8l4 4v14H6z"/><path d="M14 3v4h4"/></svg>';
+  const KNOT = '<svg class="think" width="34" height="27" viewBox="10 14 100 78"><path pathLength="1" d="M18 76 C18 44 38 42 38 62 C38 84 58 84 58 50 C58 18 80 16 80 50 C80 86 102 84 102 46" fill="none" stroke="#0BA5E9" stroke-width="12" stroke-linecap="round"/><circle cx="102" cy="26" r="7.5" fill="#F2B705"/></svg>';
+  const PDF = '<svg width="18" height="18" viewBox="0 0 24 24"><path d="M6 3h8l4 4v14H6z"/><path d="M14 3v4h4"/></svg>';
   const talks = [
     { q: 'ودي أبدأ مشروع قهوة صغير، من وين أبدأ؟',
       a: 'ابدأ بثلاث خطوات:\n١. زُر ٥ محلات قريبة وشوف أسعارهم وزحمتهم.\n٢. احسب تكلفة الكوب، وخلّها أقل من ثلث سعر البيع.\n٣. جرّب بعربة أو بسطة قبل ما تستأجر محل.',
