@@ -3,7 +3,6 @@
 <head>
 {{head}}
 <link rel="stylesheet" href="/css/home.css?v={{v}}">
-<meta name="theme-color" content="#06080F">
 <title>سند: مساعد ذكي يفهم لهجتك ويقول لك من وين جاب الجواب</title>
 <meta name="description" content="سند مساعد ذكي عربي: يكتب ويلخّص ويشرح ويقرأ ملفاتك، ويقول لك بصراحة كم هو متأكد من كل جواب. ينزل قريبًا على App Store وGoogle Play.">
 <link rel="canonical" href="https://ghafwa.app/">
@@ -17,73 +16,58 @@
 <script type="application/ld+json">{"@context":"https://schema.org","@type":"SoftwareApplication","name":"سند","applicationCategory":"ProductivityApplication","operatingSystem":"iOS, Android","inLanguage":"ar","url":"https://ghafwa.app/","offers":{"@type":"Offer","price":"0","priceCurrency":"SAR"}}</script>
 <script defer src="/js/home.js?v={{v}}"></script>
 </head>
-<body class="night">
+<body>
 {{header}}
 <main id="main">
 
-<section class="h-hero">
-  <canvas id="silk" aria-hidden="true"></canvas>
-  <div class="h-hero-in">
-    <h1 class="h-name rise">سند</h1>
-    <p class="h-say rise d1">مساعد ذكي يفهم لهجتك، ويقول لك <span class="grad">من وين جاب الجواب.</span></p>
-    <p class="h-lede rise d2">اسأله عن شغلك ودراستك وأمورك اليومية. يكتب ويلخّص ويشرح ويقرأ ملفاتك، وتحت كل جواب يقول لك بصراحة كم هو متأكد.</p>
-    <div class="h-actions rise d3"><a class="h-btn main" href="#story">شوف كيف يشتغل</a><a class="h-btn ghost" href="#isnad">جرّب سند</a></div>
-    <p class="h-soon rise d4"><i aria-hidden="true"></i>ينزل قريبًا على App Store وGoogle Play</p>
+<section class="hero sea"><div class="in">
+  <span class="knot" aria-hidden="true"><svg viewBox="8 -6 104 112"><defs><linearGradient id="k1" x1="-220" y1="60" x2="104" y2="70" gradientUnits="userSpaceOnUse"><stop offset="0" stop-color="#2DE1C2" stop-opacity=".12"/><stop offset=".45" stop-color="#2DE1C2"/><stop offset=".75" stop-color="#0BA5E9"/><stop offset="1" stop-color="#0B5CFF"/></linearGradient></defs><path class="run" pathLength="1" d="M-220 58C-140 40 -95 100 6 98C16 97 18 88 18 76C18 44 38 42 38 62C38 84 58 84 58 50C58 18 80 16 80 50C80 86 102 84 102 46" fill="none" stroke="url(#k1)" stroke-width="12" stroke-linecap="round" stroke-linejoin="round"/><circle class="dot" cx="102" cy="26" r="7.5" fill="#F2B705"/></svg></span>
+  <div class="body ask">
+    <h1 class="ringed">كل جواب معه سنده</h1>
+    <p class="lede">سند مساعد ذكي عربي. يكتب ويلخّص ويشرح ويقرأ ملفاتك، وتحت كل جواب يقول لك بصراحة كم هو متأكد، ومن وين جابه، ووش تتحقق منه.</p>
+    <p class="row"><a class="btn" href="#try">جرّب سند</a><span class="soon">ينزل قريبًا على App Store وGoogle Play</span></p>
   </div>
-  <span class="h-cue" aria-hidden="true"></span>
-</section>
+</div></section>
 
-<section class="h-marq" aria-label="أمثلة على أسئلة الناس">
-  <div class="h-row" id="row1"></div>
-  <div class="h-row rev" id="row2"></div>
-</section>
-
-<section class="h-sec" id="story"><div class="h-wrap h-story">
-  <div class="h-stick">
-    <div class="h-glow" aria-hidden="true"></div>
-    <div class="device" role="img" aria-label="جوال يعرض محادثة في سند تتغير مع التمرير">
-      <div class="screen" aria-hidden="true">
-        <div class="bar">
-          <svg viewBox="0 0 24 24" width="18" height="18"><path d="M4 7h16M4 12h16M4 17h16"/></svg>
-          <b>سند<small>متوازن</small></b>
-          <svg viewBox="0 0 24 24" width="18" height="18"><path d="M4 20h4L19 9l-4-4L4 16v4z"/></svg>
-        </div>
-        <div class="chat" id="chat"></div>
-        <div class="sheet-mini" id="mini"><b>إسناد الجواب</b>متأكد نوعًا ما، والمصدر استنتاج وحساب.<ul><li>أسعار الإيجار في حيّك</li><li>سعر الكوب عند المنافسين</li></ul></div>
-        <div class="input"><span id="typed">اكتب لسند...</span><span class="send"><svg viewBox="0 0 24 24" width="14" height="14"><path d="M12 19V5M6 11l6-6 6 6"/></svg></span></div>
+<section class="turn try" id="try"><div class="in"><div class="body">
+  <h2 class="big ringed">وش في بالك؟</h2>
+  <ul class="asks" id="asks" aria-label="أسئلة تجربها">
+    <li><button type="button" aria-pressed="true">ودي أفتح كوفي صغير، كم أحتاج؟</button></li>
+    <li><button type="button" aria-pressed="false">كيف أطلب إجازة من مديري؟</button></li>
+    <li><button type="button" aria-pressed="false">اشرح لي التضخم ببساطة</button></li>
+    <li><button type="button" aria-pressed="false">كم بيكون سعر الذهب بكرة؟</button></li>
+  </ul>
+  <div class="cols">
+    <div>
+      <h3 class="q ringed" id="q">ودي أفتح كوفي صغير، كم أحتاج؟</h3>
+      <div class="matn" id="matn" aria-live="polite">
+        <p>تقريبًا <b>١٢٠ ألف ريال</b> لكوفي طلبات خارجية بمساحة صغيرة، وتوزيعها كذا:</p>
+        <ul><li><span>الديكور والتجهيز</span><b>٤٥ ألف</b></li><li><span>مكينة الإسبريسو والمطحنة</span><b>٣٥ ألف</b></li><li><span>التراخيص وبضاعة أول شهرين</span><b>٢٠ ألف</b></li><li><span>التسويق والاحتياطي</span><b>٢٠ ألف</b></li></ul>
+        <p>إذا عندك محل جاهز، ينزل الرقم كثير. قل لي وضعك وأعدّل الخطة.</p>
       </div>
     </div>
+    <aside class="margin" id="margin" aria-label="إسناد الجواب">
+      <p class="conf"><i class="bead mid" aria-hidden="true"></i><span>متأكد نوعًا ما</span></p>
+      <h4>من وين جاب الجواب</h4><p>استنتاج وحساب، ومعرفة عامة</p>
+      <h4>تحقّق من هذي قبل ما تعتمد عليها</h4><ol><li>أسعار الإيجار في حيّك</li><li>رسوم التراخيص الحالية</li><li>سعر الكوب عند المنافسين</li></ol>
+    </aside>
   </div>
-  <div class="h-steps">
-    <div class="h-step" data-step="1"><div class="n">١</div><h3>اسأل بلهجتك</h3><p>اكتب مثل ما تتكلم. ما يحتاج فصحى ولا صياغة خاصة: «ودي أفتح كوفي، كم أحتاج؟» تكفي.</p></div>
-    <div class="h-step" data-step="2"><div class="n">٢</div><h3>يفكّر قبل ما يرد</h3><p>تختار قوة التفكير: سريع لأسئلتك اليومية، أو عميق للمسائل اللي تحتاج حساب وتحليل.</p></div>
-    <div class="h-step" data-step="3"><div class="n">٣</div><h3>يجاوبك بوضوح</h3><p>جواب مرتّب بخطوات وأرقام، ولو طال يكمّل لك من حيث وقف بضغطة «كمّل».</p></div>
-    <div class="h-step" data-step="4"><div class="n">٤</div><h3>ويقول لك سنده</h3><p>تحت كل جواب: كم هو متأكد، ومن وين جاب المعلومة، ووش اللي لازم تتحقق منه. هذي ميزة ما تلقاها في غيره.</p></div>
-  </div>
-</div></section>
+  <p class="fine">هذي أمثلة مكتوبة مسبقًا عشان تشوف شكل الجواب. التجربة الكاملة في التطبيق.</p>
+</div></div></section>
 
-<section class="h-sec" id="isnad"><div class="h-wrap h-two">
-  <div class="sr">
-    <h2 class="h-title">كل جواب<br><span class="grad">معه سنده</span></h2>
-    <p class="h-sub">الذكاء الاصطناعي يغلط أحيانًا وهو واثق. سند ما يخبّي هذا عنك. جرّب بنفسك: اضغط على السطر تحت الجواب.</p>
+<section class="turn" id="isnad"><div class="in"><div class="body">
+  <h2 class="big ringed">وكيف أعرف إنه مو يخترع؟</h2>
+  <p class="reply">الذكاء الاصطناعي يغلط أحيانًا وهو واثق. سند ما يخبّي هذا عنك: كل جواب ينتهي بنقطة ذهبية، <strong>كل ما امتلت زادت ثقته</strong>. وجنبها مكتوب لك مصدر الجواب والأشياء اللي تستاهل تتحقق منها.</p>
+  <div class="beads">
+    <div><i class="bead" aria-hidden="true"></i><h3>واثق</h3><p>معلومة ثابتة، أو شيء قرأه من ملفك مباشرة.</p></div>
+    <div><i class="bead mid" aria-hidden="true"></i><h3>متأكد نوعًا ما</h3><p>حسبها أو استنتجها، والأرقام تختلف حسب وضعك.</p></div>
+    <div><i class="bead low" aria-hidden="true"></i><h3>غير متأكد</h3><p>ما عنده ما يكفي، ويقولها لك بدل ما يخمّن.</p></div>
   </div>
-  <div class="glass sr" id="answer">
-    <p class="ask">ودي أفتح كوفي صغير، كم أحتاج ميزانية؟</p>
-    <p>تقريبًا ١٢٠ ألف ريال: ٤٥ ألف للديكور، و٣٥ ألف لمكينة الإسبريسو والمعدات، و٢٠ ألف للتراخيص وبضاعة أول شهرين، والباقي احتياطي.</p>
-    <button class="chipbtn" type="button" aria-expanded="false" aria-controls="sheet"><i aria-hidden="true"></i>متأكد نوعًا ما · استنتاج وحساب · تحقّق من ٣</button>
-    <div class="sheet" id="sheet"><div><div class="sheet-in">
-      <h3>إسناد الجواب</h3>
-      <div class="tags"><span class="tag">متأكد نوعًا ما</span><span class="tag">استنتاج وحساب</span><span class="tag">معرفة عامة</span></div>
-      <b>تحقّق من هذي قبل ما تعتمد عليها:</b>
-      <ul><li>أسعار الإيجار في حيّك</li><li>رسوم التراخيص الحالية من البلدية</li><li>سعر الكوب عند المنافسين القريبين</li></ul>
-    </div></div></div>
-    <p class="hint" id="hint">اضغط على السطر وشوف وش يطلع.</p>
-  </div>
-</div></section>
+</div></div></section>
 
-<section class="h-sec h-dial" id="dialect"><div class="h-wrap">
-  <h2 class="h-title sr">يكلمك <span class="grad">مثل ما تكلمه</span></h2>
-  <p class="asked sr">سألت: كيف أطلب إجازة من مديري؟</p>
+<section class="turn sea" id="dialect"><div class="in"><div class="body">
+  <h2 class="big ringed">يفهم لهجتي؟</h2>
+  <p class="reply">اكتب مثل ما تتكلم، ويرد عليك مثلك. أو ثبّت له لهجة وحدة من الإعدادات. جرّب نفس الجواب بخمس لهجات:</p>
   <div class="seg" role="group" aria-label="لهجة الرد">
     <button type="button" aria-pressed="true" data-d="najdi">نجدية</button>
     <button type="button" aria-pressed="false" data-d="hijazi">حجازية</button>
@@ -92,51 +76,69 @@
     <button type="button" aria-pressed="false" data-d="msa">فصحى</button>
   </div>
   <p class="voice" id="voice" aria-live="polite">«قل له: ودّي آخذ إجازة أسبوع من الأحد الجاي، وخلّصت اللي عليّ وسلّمت الشغل لخالد. وش رايك؟»</p>
-</div></section>
+</div></div></section>
 
-<section class="h-sec" id="more"><div class="h-wrap">
-  <h2 class="h-title sr">وش يقدر <span class="grad">يسوي لك</span></h2>
-  <div class="bento">
-    <div class="tile t-a sr"><div class="art"><div class="typing" id="typing"></div></div><h3>يكتب ويرتّب</h3><p>رسائل رسمية، وخطط مشاريع، وأفكار محتوى، وجداول.</p></div>
-    <div class="tile t-b sr"><div class="art"><div class="wave" aria-hidden="true"><i style="--h:30px"></i><i style="--h:56px;animation-delay:.1s"></i><i style="--h:40px;animation-delay:.25s"></i><i style="--h:66px;animation-delay:.05s"></i><i style="--h:34px;animation-delay:.3s"></i><i style="--h:58px;animation-delay:.15s"></i><i style="--h:26px;animation-delay:.35s"></i></div></div><h3>يسمعك</h3><p>سجّل بصوتك ويحوّله نص.</p></div>
-    <div class="tile t-c sr"><div class="art"><div class="doc" aria-hidden="true"><b>عقد-إيجار.pdf</b><div class="ln"></div><div class="ln hl"></div><div class="ln"></div><div class="ln hl" style="width:70%"></div><div class="ln" style="width:85%"></div></div></div><h3>يقرأ ملفاتك</h3><p>PDF وصور وروابط، ويطلع لك المهم.</p></div>
-    <div class="tile t-d sr"><div class="art"><div class="dune" role="img" aria-label="رسمة غروب في صحراء"></div></div><h3>يرسم</h3><p>وصف الصورة ويرسمها لك.</p></div>
-    <div class="tile t-e sr"><div class="art"><span class="go">كمّل</span></div><h3>يكمّل الطويل</h3><p>الإجابات الطويلة ما تنقطع.</p></div>
-    <div class="tile t-f sr"><div class="art"><svg class="eye" viewBox="0 0 24 24" fill="none" stroke="url(#eg)" stroke-width="1.6" stroke-linecap="round" aria-hidden="true"><defs><linearGradient id="eg" x1="0" y1="0" x2="24" y2="24"><stop stop-color="#2DE1C2"/><stop offset="1" stop-color="#0B5CFF"/></linearGradient></defs><path d="M2 12s3.5-7 10-7 10 7 10 7-3.5 7-10 7S2 12 2 12z"/><circle cx="12" cy="12" r="3"/><path d="M3 3l18 18"/></svg></div><h3>دردشة مخفية</h3><p>محادثة ما تنحفظ في حسابك ولا تدخل الذاكرة. اسأل وامشِ.</p></div>
-    <div class="tile t-g sr"><div class="art"><div class="big-num grad">٩٠ يوم</div></div><h3>المرفقات ما تبقى</h3><p>ملفاتك وصورك تنحذف تلقائيًا بعدها، والتسجيلات الصوتية ما تنحفظ أصلًا.</p></div>
+<section class="turn second" id="review"><div class="in"><div class="body">
+  <h2 class="big ringed">وإذا كان جوابه غلط؟</h2>
+  <p class="reply">اطلب منه رأي ثاني. يرجع لجوابه بعين ناقدة، ويقول لك وش فاته ووش يغيّر. هذي خطة كتبها:</p>
+  <div id="rev">
+    <p class="plan">بتبيع <mark>٣٠٠ كوب باليوم<sup>١</sup></mark> من أول شهر، وترجّع راس مالك <mark>خلال ٨ شهور<sup>٢</sup></mark>، والطلبات أغلبها <mark>من تطبيقات التوصيل<sup>٣</sup></mark>.</p>
+    <button class="btn" type="button" id="reviewBtn" aria-controls="notes" aria-expanded="false" hidden>اطلب رأي ثاني</button>
+    <ol class="notes" id="notes"><li>رقم متفائل لكوفي جديد. الأشهر الأولى غالبًا بين ٥٠ و٨٠ كوب.</li><li>مع المبيعات الواقعية، نقطة التعادل تتأخر لـ ١٤ شهر تقريبًا.</li><li>نسيت عمولة التطبيقات، وهي تاكل جزء كبير من ربح كل طلب.</li></ol>
   </div>
-</div></section>
+</div></div></section>
 
-<section class="h-sec" id="review"><div class="h-wrap h-two">
-  <div class="sr">
-    <h2 class="h-title">وتبي <span class="grad">رأي ثاني؟</span></h2>
-    <p class="h-sub">بضغطة يرجع سند يراجع جوابه بعين ناقدة: وش اللي فاته، ووين ممكن يكون غلطان، ووش اللي يغيّره.</p>
-  </div>
-  <div class="duo sr">
-    <div class="card"><h4>الجواب</h4><p>خطتك ممتازة: ٣٠٠ كوب باليوم من أول شهر، والأرباح تغطي التكاليف خلال ٨ شهور.</p></div>
-    <button class="reveal" type="button" id="reviewBtn" aria-controls="critique" aria-expanded="false">رأي ثاني</button>
-    <div class="card critique" id="critique" hidden><h4>رأي ثاني</h4>
-      <ol><li>٣٠٠ كوب من أول شهر متفائل لكوفي جديد. الأقرب بين ٥٠ و٨٠.</li><li>بهالرقم نقطة التعادل تتأخر لـ ١٤ شهر تقريبًا، مو ٨.</li><li>نسيت عمولة تطبيقات التوصيل، وهي تاكل جزء كبير من ربح الطلبات.</li></ol>
+<section class="turn sea" id="more"><div class="in"><div class="body">
+  <h2 class="big ringed">ووش يعرف يسوي بعد؟</h2>
+  <div class="does">
+    <ul class="verbs" id="verbs">
+      <li><button type="button" aria-pressed="true" data-shot="home"><b>يكتب</b><span>رسائل رسمية وخطط مشاريع وجداول، وإذا طال الجواب يكمّل من وين وقف.</span></button></li>
+      <li><button type="button" aria-pressed="false" data-shot="attach"><b>يقرأ</b><span>ملفات PDF وWord وصور وفيديو وروابط، ويطلّع لك المهم.</span></button></li>
+      <li><button type="button" aria-pressed="false" data-shot="answer"><b>يرتّب</b><span>يحط الأرقام في جدول والخطوات بالترتيب.</span></button></li>
+      <li><button type="button" aria-pressed="false" data-shot="models"><b>يفكّر</b><span>سريع لأسئلة اليوم، أو عميق للي يبي له حساب وتحليل.</span></button></li>
+      <li><button type="button" aria-pressed="false" data-shot="review"><b>يراجع</b><span>يرجع لجوابه ويصححه إذا طلبت رأي ثاني.</span></button></li>
+    </ul>
+    <div class="phone" id="phone">
+      <img class="on" data-s="home" src="/img/shots/home.webp?v={{v}}" width="780" height="1622" loading="lazy" alt="شاشة البداية في تطبيق سند: وش في بالك اليوم؟ وتحتها أسئلة جاهزة">
+      <img data-s="attach" src="/img/shots/attach.webp?v={{v}}" width="780" height="1622" loading="lazy" alt="قائمة الإرفاق: الكاميرا والصور وملف وفيديو وإنشاء صورة">
+      <img data-s="answer" src="/img/shots/answer.webp?v={{v}}" width="780" height="1622" loading="lazy" alt="خطة مشروع كوفي مرتبة بعناوين وخطوات">
+      <img data-s="models" src="/img/shots/models.webp?v={{v}}" width="780" height="1622" loading="lazy" alt="اختيار النموذج وقوة التفكير: سريع ومتوازن وعميق">
+      <img data-s="review" src="/img/shots/review.webp?v={{v}}" width="780" height="1622" loading="lazy" alt="رأي ثاني يراجع فيه سند خطة الكوفي">
     </div>
   </div>
-</div></section>
+</div></div></section>
 
-<section class="h-sec"><div class="h-wrap">
-  <h2 class="h-title sr">ابدأ <span class="grad">مجانًا</span></h2>
+<section class="turn hidden-chat" id="privacy"><div class="in"><div class="body">
+  <h2 class="big ringed">وكلامي معه وين يروح؟</h2>
+  <p class="reply">محفوظ في حسابك أنت، وتقدر تصدّره أو تحذفه أي وقت.</p>
+  <ul class="keeps">
+    <li><h3>دردشة مخفية</h3><p>محادثة ما تنحفظ في حسابك ولا تدخل ذاكرة سند. تعرفها بالخط المتقطّع، مثل اللي على جنب هنا.</p></li>
+    <li><h3>ما ندرّب على محادثاتك</h3><p>نستخدم خدمة Gemini المدفوعة، وشروطها تمنع استخدام محتواك في تدريب النماذج.</p></li>
+    <li><h3>المرفقات تنحذف بعد ٩٠ يوم</h3><p>تلقائيًا، بدون ما تطلب. والتسجيلات الصوتية ما تنحفظ أصلًا.</p></li>
+    <li><h3>حذف الحساب من التطبيق</h3><p>من الإعدادات، ويروح معه كل شيء.</p></li>
+  </ul>
+  <p class="isnad"><i class="bead" aria-hidden="true"></i><b>واثق</b><span>المصدر:</span><a href="/privacy">سياسة الخصوصية</a></p>
+</div></div></section>
+
+<section class="turn" id="plans"><div class="in"><div class="body">
+  <h2 class="big ringed">بكم؟</h2>
+  <p class="reply">تبدأ مجانًا، وإذا احتجته كل يوم تشترك في بلس.</p>
   <div class="plans">
-    <div class="plan sr"><h3>المجانية</h3><p class="who">لأسئلتك اليومية.</p><ul><li>حد استخدام يومي وأسبوعي يتجدد تلقائيًا</li><li>الإسناد ورأي ثاني واللهجة</li><li>قراءة الملفات والصور</li></ul></div>
-    <div class="plan plus sr"><h3>سند بلس</h3><p class="who">لمن يشتغل معه كل يوم.</p><ul><li>استخدام أكثر بكثير</li><li>نموذج «سوبر» للمسائل الصعبة والتحليل</li><li>صور أكثر</li></ul></div>
+    <div><h3>المجانية</h3><p>لأسئلتك اليومية</p><ul><li>حد استخدام يومي وأسبوعي يتجدد تلقائيًا</li><li>الإسناد ورأي ثاني واللهجة</li><li>قراءة الملفات والصور</li></ul></div>
+    <div><h3>سند بلس</h3><p>لمن يشتغل معه كل يوم</p><ul><li>استخدام أكثر بكثير</li><li>نموذج «سوبر» للمسائل الصعبة والتحليل</li><li>صور أكثر</li></ul></div>
   </div>
-  <p class="note">الأسعار تُعلن مع الإطلاق، والاشتراك عن طريق App Store وGoogle Play.</p>
+  <p class="isnad"><i class="bead low" aria-hidden="true"></i><b>السعر لسا ما تحدد</b><span>نعلنه مع الإطلاق، والاشتراك من App Store وGoogle Play.</span></p>
+</div></div></section>
+
+<section class="turn sea end" id="end"><div class="in"><div class="body">
+  <h2 class="big ringed">طيب متى ينزل؟</h2>
+  <p class="reply">قريبًا على App Store وGoogle Play. وإذا عندك سؤال أو فكرة، راسلنا ونرد عليك.</p>
+  <a class="btn" href="mailto:{{email}}">راسلنا</a>
+</div>
+<span class="knot" aria-hidden="true"><svg viewBox="8 -6 104 112"><defs><linearGradient id="k2" x1="-220" y1="60" x2="104" y2="70" gradientUnits="userSpaceOnUse"><stop offset="0" stop-color="#2DE1C2" stop-opacity=".12"/><stop offset=".45" stop-color="#2DE1C2"/><stop offset=".75" stop-color="#0BA5E9"/><stop offset="1" stop-color="#0B5CFF"/></linearGradient></defs><path class="run" pathLength="1" d="M-220 58C-140 40 -95 100 6 98C16 97 18 88 18 76C18 44 38 42 38 62C38 84 58 84 58 50C58 18 80 16 80 50C80 86 102 84 102 46" fill="none" stroke="url(#k2)" stroke-width="12" stroke-linecap="round" stroke-linejoin="round"/><circle class="dot" cx="102" cy="26" r="7.5" fill="#F2B705"/></svg></span>
 </div></section>
 
-<section class="h-sec h-end"><div class="h-wrap sr">
-  <svg viewBox="10 14 100 78" width="300" height="234" aria-hidden="true"><defs><linearGradient id="endk" x1="14" y1="16" x2="106" y2="92" gradientUnits="userSpaceOnUse"><stop offset="0" stop-color="#2DE1C2"/><stop offset=".55" stop-color="#0BA5E9"/><stop offset="1" stop-color="#0B5CFF"/></linearGradient></defs><path d="M18 76 C18 44 38 42 38 62 C38 84 58 84 58 50 C58 18 80 16 80 50 C80 86 102 84 102 46" fill="none" stroke="url(#endk)" stroke-width="12" stroke-linecap="round" stroke-linejoin="round"/><circle cx="102" cy="26" r="7.5" fill="#F2B705"/></svg>
-  <h2 class="h-title">سند ينزل <span class="grad">قريبًا</span></h2>
-  <p class="h-sub">على App Store وGoogle Play. وإذا عندك سؤال أو فكرة، يسعدنا نسمعها.</p>
-  <a class="h-btn main" href="mailto:{{email}}">راسلنا</a>
-</div></section>
-
+<div class="rail" aria-hidden="true"><div class="in"><i id="light"></i></div></div>
 </main>
 {{footer}}
 </body>

@@ -1,5 +1,5 @@
 <a class="skip" href="#main">تخطَّ إلى المحتوى</a>
-<header class="top">
+<header class="top sea"><div class="top-in">
   <a class="brand" href="/" aria-label="سند، الصفحة الرئيسية"><svg width="40" height="31" viewBox="10 14 100 78" aria-hidden="true"><defs><linearGradient id="knot-h" x1="14" y1="16" x2="106" y2="92" gradientUnits="userSpaceOnUse"><stop offset="0" stop-color="#2DE1C2"/><stop offset=".55" stop-color="#0BA5E9"/><stop offset="1" stop-color="#0B5CFF"/></linearGradient></defs><path d="M18 76 C18 44 38 42 38 62 C38 84 58 84 58 50 C58 18 80 16 80 50 C80 86 102 84 102 46" fill="none" stroke="url(#knot-h)" stroke-width="12" stroke-linecap="round" stroke-linejoin="round"/><circle cx="102" cy="26" r="7.5" fill="#F2B705"/></svg>سند</a>
   <nav class="nav" aria-label="صفحات الموقع"><a href="/privacy">الخصوصية</a><a href="/terms">الشروط</a><a href="/support">الدعم</a></nav>
-</header>
+</div></header>
