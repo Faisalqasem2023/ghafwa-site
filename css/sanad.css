@@ -1,78 +1,89 @@
-/* سند — ink and paper, one blue for the main action, the knot's gradient only in the mark. */
+/* سند — خيط السند.
+   Deep sea is where a conversation starts, paper is where it is read.
+   One line (the thread) joins every question to its answer.
+   Gold means one thing: an answer, or the button that gets you one. */
 :root{
-  --paper:#FFFFFF;--raised:#F3F5F8;--ink:#0E1726;--muted:#5B6576;--line:#E3E7ED;
-  --accent:#0B5CFF;--gold:#F2B705;--focus:#0B5CFF;
-  --wide:1120px;--read:720px;
-  color-scheme:light dark;
+  --paper:#F7FAF9;--raised:#E6EFEE;--ink:#08262F;--muted:#4A656C;--line:#CDDBDA;--accent:#0A6A73;--ring:#8A6500;
+  --gold:#F2B705;--on-gold:#062A34;--deep:#042029;
+  --display:"Fustat","IBM Plex Sans Arabic",system-ui,sans-serif;
+  --wide:1180px;--read:740px;--edge:max(20px,4vw);
+  color-scheme:light;
 }
 @media (prefers-color-scheme:dark){
-  :root{--paper:#0F1115;--raised:#1A1E25;--ink:#ECEFF4;--muted:#9AA3B2;--line:#2A2F38;--accent:#5B8CFF;--focus:#5B8CFF}
+  :root{--paper:#051C23;--raised:#0D313B;--ink:#E8F2F0;--muted:#96B1B4;--line:#1C444E;--accent:#5FD6C8;--ring:#F2B705;color-scheme:dark}
 }
-*{box-sizing:border-box}
-html{-webkit-text-size-adjust:100%;scroll-behavior:smooth}
-body{margin:0;background:var(--paper);color:var(--ink);font:400 17px/1.75 "IBM Plex Sans Arabic",system-ui,-apple-system,"Segoe UI",Tahoma,sans-serif;text-rendering:optimizeLegibility}
-img{max-width:100%;display:block}
-a{color:inherit;text-underline-offset:.25em;text-decoration-thickness:1px}
-a:focus-visible,summary:focus-visible,button:focus-visible{outline:2px solid var(--focus);outline-offset:3px;border-radius:6px}
-.skip{position:absolute;inset-inline-start:12px;top:-60px;background:var(--ink);color:var(--paper);padding:8px 14px;border-radius:10px;z-index:9}
+.sea{--paper:#06303B;--raised:#10434F;--ink:#F1F7F5;--muted:#A3C0C2;--line:#235561;--accent:#5FD6C8;--ring:#F2B705;background:var(--paper);color:var(--ink)}
+*,*::before,*::after{box-sizing:border-box}
+html{-webkit-text-size-adjust:100%;scroll-behavior:smooth;background:#06303B}
+body{margin:0;min-height:100svh;display:flex;flex-direction:column;background:var(--paper);color:var(--ink);font:400 18px/1.8 "IBM Plex Sans Arabic",system-ui,-apple-system,"Segoe UI",Tahoma,sans-serif;text-rendering:optimizeLegibility}
+img{max-width:100%;display:block;height:auto}
+a{color:inherit;text-underline-offset:.3em;text-decoration-thickness:1px}
+:focus-visible{outline:3px solid var(--accent);outline-offset:3px;border-radius:8px}
+.skip{position:absolute;inset-inline-start:12px;top:-80px;background:var(--gold);color:var(--on-gold);padding:10px 16px;border-radius:12px;z-index:9;font-weight:600}
 .skip:focus{top:12px}
-
-/* Header */
-.top{max-width:var(--wide);margin:0 auto;padding:18px max(20px,4vw);display:flex;align-items:center;justify-content:space-between;gap:16px}
-.brand{display:flex;align-items:center;gap:10px;text-decoration:none;font-weight:700;font-size:22px;letter-spacing:0}
-.brand svg{width:40px;height:auto}
-.nav{display:flex;gap:4px;flex-wrap:wrap}
-.nav a{text-decoration:none;color:var(--muted);font-size:15px;padding:6px 10px;border-radius:8px}
-.nav a:hover{color:var(--ink)}
-.nav a[aria-current]{color:var(--ink);font-weight:500}
-
-/* Buttons */
-.btn{display:inline-flex;align-items:center;justify-content:center;min-height:52px;padding:0 24px;border-radius:14px;background:var(--accent);color:#fff;font-weight:600;font-size:16px;text-decoration:none}
-.btn:hover{filter:brightness(1.08)}
-.btn.quiet{background:transparent;color:var(--ink);border:1px solid var(--line)}
-
-/* Footer */
-.foot{border-top:1px solid var(--line)}
-.foot-in{max-width:var(--wide);margin:0 auto;padding:32px max(20px,4vw) 44px;display:flex;justify-content:space-between;gap:20px 40px;flex-wrap:wrap;color:var(--muted);font-size:15px}
-.foot nav{display:flex;gap:6px 20px;flex-wrap:wrap}
-.foot a{color:var(--muted);text-decoration:none}
-.foot a:hover{color:var(--ink)}
 .mail{direction:ltr;unicode-bidi:isolate}
 
+/* Header */
+.top-in{max-width:var(--wide);margin:0 auto;padding:16px var(--edge);display:flex;align-items:center;justify-content:space-between;gap:16px}
+.brand{display:flex;align-items:center;gap:10px;min-height:44px;text-decoration:none;font:800 26px/1 var(--display)}
+.brand svg{width:44px;height:auto}
+.nav{display:flex;gap:4px}
+.nav a{display:flex;align-items:center;min-height:44px;padding:0 12px;border-radius:12px;text-decoration:none;color:var(--muted);font-size:16px}
+.nav a:hover,.nav a[aria-current]{color:var(--ink)}
+.nav a[aria-current]{background:var(--raised)}
+
+/* Buttons */
+.btn{display:inline-flex;align-items:center;justify-content:center;min-height:54px;padding:0 28px;border:0;border-radius:16px;background:var(--gold);color:var(--on-gold);font:700 17px/1 "IBM Plex Sans Arabic",sans-serif;text-decoration:none;cursor:pointer}
+.btn:hover{background:#FFC61A}
+.btn:active{transform:scale(.98)}
+.btn.quiet{background:transparent;color:var(--ink);box-shadow:inset 0 0 0 1.5px var(--line)}
+.btn.quiet:hover{background:var(--raised)}
+
+/* Footer */
+.foot{--paper:#042029;margin-top:auto}
+.foot-in{max-width:var(--wide);margin:0 auto;padding:36px var(--edge) 44px;display:flex;justify-content:space-between;align-items:center;gap:12px 40px;flex-wrap:wrap;color:var(--muted);font-size:16px}
+.foot nav{display:flex;gap:0 20px;flex-wrap:wrap}
+.foot a{display:inline-flex;align-items:center;min-height:44px;color:var(--muted);text-decoration:none}
+.foot a:hover{color:var(--ink);text-decoration:underline}
+
 /* ——— Reading pages (legal, support) ——— */
-.doc{max-width:var(--read);margin:0 auto;padding:clamp(20px,5vw,48px) max(20px,4vw) 72px}
-.doc h1{font-size:clamp(36px,6vw,52px);line-height:1.2;margin:0 0 8px;font-weight:700}
-.doc .meta{color:var(--muted);font-size:15px;margin:0 0 24px}
-.doc .lede{color:var(--muted);font-size:19px;margin:0 0 28px}
-.doc h2{font-size:22px;line-height:1.45;margin:44px 0 10px;scroll-margin-top:16px}
-.doc h3{font-size:18px;margin:28px 0 6px}
-.doc p,.doc li{margin:8px 0}
+.doc{width:100%;max-width:calc(var(--read) + 2*var(--edge));margin:0 auto;padding:clamp(36px,7vw,80px) var(--edge) 96px}
+.doc h1{font:800 clamp(38px,7vw,64px)/1.2 var(--display);margin:0 0 12px;text-wrap:balance}
+.doc .meta{color:var(--muted);font-size:16px;margin:0 0 28px}
+.doc .lede{color:var(--muted);font-size:20px;margin:0 0 32px}
+.doc h2{font:700 25px/1.5 var(--display);margin:56px 0 10px;scroll-margin-top:16px}
+.doc h3{font:700 20px/1.5 var(--display);margin:30px 0 6px}
+.doc p,.doc li{margin:10px 0}
 .doc ul,.doc ol{padding-inline-start:24px}
 .doc ol{list-style:arabic-indic}
-.doc strong{font-weight:600}
-.toc{background:var(--raised);border-radius:16px;padding:18px 22px;margin:0 0 12px}
-.toc summary{cursor:pointer;font-weight:600}
-.toc ol{columns:2 260px;column-gap:28px;margin:12px 0 0;padding-inline-start:22px;font-size:15px}
-.toc li{margin:4px 0;break-inside:avoid}
-.toc a{text-decoration:none;color:var(--muted)}
-.toc a:hover{color:var(--ink);text-decoration:underline}
-.table{overflow-x:auto;margin:16px 0;border:1px solid var(--line);border-radius:14px}
-table{border-collapse:collapse;width:100%;font-size:16px}
-th,td{text-align:start;padding:12px 16px;border-top:1px solid var(--line);vertical-align:top}
-thead th{border-top:0;background:var(--raised);font-weight:600}
+.doc strong,.doc b{font-weight:600}
+.doc a:not(.btn){color:var(--accent)}
+.toc{background:var(--raised);border-radius:20px;padding:18px 24px;margin:0 0 12px}
+.toc summary{cursor:pointer;font-weight:600;min-height:32px}
+.toc ol{columns:2 260px;column-gap:28px;margin:8px 0 0;padding-inline-start:22px;font-size:16px}
+.toc li{margin:0;break-inside:avoid}
+.toc a:not(.btn){display:block;padding:5px 0;text-decoration:none;color:var(--ink)}
+.toc a:hover{text-decoration:underline}
+/* Ledger tables: rules between rows, none around */
+.table{overflow-x:auto;margin:20px 0;border-block:2px solid var(--ink)}
+table{border-collapse:collapse;width:100%;font-size:16.5px}
+th,td{text-align:start;padding:13px 8px;border-top:1px solid var(--line);vertical-align:top}
+thead th{border-top:0;font-weight:700}
 mark.todo{background:#FFF1BF;color:#5C4400;border-radius:4px;padding:0 6px;font-size:.92em}
-.box{border:1px solid var(--line);border-radius:18px;padding:22px 24px;margin:24px 0}
+.box{background:var(--raised);border-radius:24px;padding:26px 28px;margin:28px 0}
 .box h2{margin-top:0}
-.steps{counter-reset:s;list-style:none;padding:0!important}
-.steps li{counter-increment:s;position:relative;padding-inline-start:44px;margin:14px 0}
-.steps li::before{content:counter(s,arabic-indic);position:absolute;inset-inline-start:0;top:0;width:30px;height:30px;border-radius:50%;background:var(--raised);display:grid;place-items:center;font-weight:600;font-size:15px}
-details.q{border-top:1px solid var(--line);padding:16px 0}
+.doc .steps{list-style:none;padding:0!important;position:relative}
+.steps li{position:relative;padding:0 44px 14px 0;margin:0}
+.steps li::before{content:"";position:absolute;right:8px;top:10px;width:14px;height:14px;border-radius:50%;border:3px solid var(--ink);background:var(--paper);z-index:1}
+.steps li:not(:last-child)::after{content:"";position:absolute;right:14px;top:16px;bottom:-10px;width:2px;background:var(--line)}
+details.q{border-top:1px solid var(--line)}
 details.q:last-of-type{border-bottom:1px solid var(--line)}
-details.q summary{cursor:pointer;font-weight:600;font-size:18px;list-style:none;display:flex;justify-content:space-between;gap:16px}
+details.q summary{cursor:pointer;font-weight:600;font-size:18.5px;min-height:60px;padding:14px 0;list-style:none;display:flex;justify-content:space-between;align-items:center;gap:16px}
 details.q summary::-webkit-details-marker{display:none}
-details.q summary::after{content:"+";color:var(--muted);font-weight:400;font-size:24px;line-height:1.1}
-details.q[open] summary::after{content:"−"}
-details.q p{color:var(--muted)}
+/* The ring that opens a question fills when its answer shows. */
+details.q summary::after{content:"";flex:none;width:18px;height:18px;border-radius:50%;border:3px solid var(--ink)}
+details.q[open] summary::after{background:var(--gold);border-color:var(--ring)}
+details.q p{color:var(--muted);margin:0 0 22px}
 
-@media (max-width:420px){.nav{display:none}}
+@media (max-width:480px){.nav a:not(:last-child){display:none}}
 @media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
